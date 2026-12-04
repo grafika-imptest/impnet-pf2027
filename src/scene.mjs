@@ -70,7 +70,12 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   // komín (za střechou)
   s += `<rect x="606" y="165" width="40" height="95" fill="#3f3e3e"/><rect x="600" y="158" width="52" height="14" rx="3" fill="#4a4752"/><path d="M598 160 q28 -16 56 0 v4 h-56z" fill="#eeecf6"/>`;
   // kouř
-  for (const [cx, cy, rr, o] of [[630, 140, 10, .14], [640, 116, 13, .1], [630, 90, 16, .07], [644, 60, 19, .045]]) s += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#d3d4d4" opacity="${o}"/>`;
+  if (css) {
+    // animovaný kouř: obláčky stoupají z komína, zvětšují se a mizí
+    for (let i = 0; i < 6; i++) s += `<circle class="puff" cx="626" cy="150" r="10" fill="#d3d4d4" filter="url(#${P}soft)" style="animation-delay:-${(i * 1.1).toFixed(1)}s"/>`;
+  } else {
+    for (const [cx, cy, rr, o] of [[630, 140, 10, .14], [640, 116, 13, .1], [630, 90, 16, .07], [644, 60, 19, .045]]) s += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#d3d4d4" opacity="${o}"/>`;
+  }
   // střecha
   s += `<polygon points="240,308 500,128 760,308" fill="#3f3e3e"/>`;
   s += `<polygon points="276,300 500,146 724,300" fill="#353434"/>`;

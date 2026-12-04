@@ -41,6 +41,8 @@ const html = `<!DOCTYPE html>
   #cam svg { width:100%; height:100%; display:block; }
   /* animace scény */
   .flake { animation: fall linear infinite; }
+  .puff { opacity:0; transform-box:fill-box; transform-origin:center; animation: puff 6.6s linear infinite; }
+  @keyframes puff { 0% { opacity:0; transform:translate(0,0) scale(.6); } 12% { opacity:.2; } 55% { opacity:.12; transform:translate(14px,-70px) scale(1.6); } 100% { opacity:0; transform:translate(4px,-150px) scale(2.6); } }
   @keyframes fall { from { transform: translate(0,0); } 50% { transform: translate(6px,315px); } to { transform: translate(0,630px); } }
   .bulb { animation: blink 1.6s ease-in-out infinite; }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
@@ -65,7 +67,7 @@ const html = `<!DOCTYPE html>
   #game { position:fixed; inset:0; z-index:9; width:100%; height:100%; border:0; background:#141414; opacity:0; visibility:hidden; transition:opacity .9s ease-out; }
   .inside #game { opacity:1; visibility:visible; }
   .inside #stage, .inside header, .inside #cta { display:none; }
-  @media (prefers-reduced-motion: reduce) { .flake, .bulb { animation:none; } #cam { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flake, .bulb { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
 <body>
