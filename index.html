@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PF 2027 · IMPnet · náhled</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:#141414; color:#fff; font-family:'Space Grotesk',Arial,sans-serif; display:flex; align-items:center; justify-content:center; padding:40px 18px; }
+  main { width:100%; max-width:920px; }
+  .top { display:flex; align-items:center; gap:12px; margin-bottom:34px; }
+  .tag { font:700 11px/1 'JetBrains Mono',monospace; color:#c76fdc; border:1px solid rgba(162,57,183,.6); background:rgba(162,57,183,.12); padding:6px 9px; border-radius:8px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.08; margin:0 0 12px; letter-spacing:-.02em; }
+  h1 span { color:#c76fdc; }
+  p.lead { color:#bebebf; font-size:17px; line-height:1.6; margin:0 0 34px; max-width:620px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  a.card { display:block; text-decoration:none; color:#fff; background:#1c1c1c; border:1px solid #3f3e3e; border-radius:20px; overflow:hidden; transition:border-color .2s, transform .2s; }
+  a.card:hover { border-color:#a239b7; transform:translateY(-2px); }
+  .thumb { aspect-ratio: 16/10; background:#0f0c1a center top / cover no-repeat; border-bottom:1px solid #3f3e3e; }
+  .body { padding:18px 20px 20px; }
+  .body b { display:block; font-size:19px; margin-bottom:6px; }
+  .body small { display:block; color:#bebebf; font-size:14px; line-height:1.5; }
+  .go { margin-top:14px; font:700 12px/1 'JetBrains Mono',monospace; color:#21c051; }
+  footer { margin-top:34px; font:500 12px/1.6 'JetBrains Mono',monospace; color:#5f5e63; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="img/impnet-logo.png" width="131" height="36" alt="IMPnet"><span class="tag">BE BRAVE · PF 2027</span></div>
+  <h1>Are you <span>BRAVE</span> enough to enter?</h1>
+  <p class="lead">Náhled PF 2027: novoroční e-mail se zasněženým domkem a vstupní stránka, kde se po kliknutí otevřou dveře a uvnitř čeká vánoční hra.</p>
+  <div class="grid">
+    <a class="card" href="pf2027-email.html">
+      <div class="thumb" style="background-image:url(nahled-desktop.png)"></div>
+      <div class="body"><b>E-mail PF 2027</b><small>Novoroční e-mail pro klienty, animovaný domek, podpis CEO.</small><div class="go">otevřít e-mail →</div></div>
+    </a>
+    <a class="card" href="vstup/">
+      <div class="thumb" style="background-image:url(img/pf2027-domek.jpg);background-position:center"></div>
+      <div class="body"><b>Vstup do hry</b><small>Klikněte na dveře: otevřou se a vejdete dovnitř do hry. Na webu nahradí /vanocni-hra.</small><div class="go">otevřít dveře →</div></div>
+    </a>
+  </div>
+  <footer>Pracovní náhled IMPnet · prosinec 2026</footer>
+</main>
+</body>
+</html>
