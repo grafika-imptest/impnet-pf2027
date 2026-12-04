@@ -64,3 +64,8 @@ Proměnné `{{osloveni}}` a `{{odhlaseni_url}}` přemapovat na značky rozesíla
 `index.html` v kořeni je **maketa**, ne soubor k nasazení. Generuje ji `node src/build-maketa.mjs` z `pf2027-email.html`:
 odkazy na domek vedou na `vstup/` místo `https://www.impnet.cz/vanocni-hra`, oslovení a odhlášení jsou bez zástupných textů.
 Průchod: e-mail → `vstup/` (domek, otevření dveří) → `hra/index.html`. Pro rozesílku vždy použijte `pf2027-email.html`.
+
+## Tlačítko „Jít ven“ a opravená chaloupka
+Uvnitř (při hře) je vlevo dole tlačítko „Jít ven“, které vrátí návštěvníka před chaloupku.
+Když hra ohlásí opravení všech chyb (`postMessage({ pf2027: 'done' })` z `hra/index.html`), tlačítko se změní na
+„Jít ven, už to funguje“ a ve `vstup-v2` se venku ukáže rozsvícená, opravená chaloupka. Funguje jen s upravenou hrou z `hra/index.html`.
