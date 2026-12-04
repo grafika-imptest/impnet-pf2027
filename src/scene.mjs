@@ -20,7 +20,8 @@ export function pine(x, base, h, dark, light, snow = '#eeecf6') {
 }
 
 // wide: true -> scéna pokračuje do stran a nahoru (x -700..1700, y od -400) pro široké monitory
-export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false } = {}) {
+export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false, broken = false } = {}) {
+  // broken: true -> nefunkční, potemnělá chatka (vše se teprve opraví ve hře)
   const wr = rng(1234), X0 = -700, X1 = 1700;
   const r = rng(7);
   const P = idPrefix;
@@ -32,6 +33,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   <radialGradient id="${P}glowP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a239b7" stop-opacity=".55"/><stop offset="1" stop-color="#a239b7" stop-opacity="0"/></radialGradient>
   <radialGradient id="${P}moonG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3efd0" stop-opacity=".25"/><stop offset="1" stop-color="#f3efd0" stop-opacity="0"/></radialGradient>
   <filter id="${P}neon" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="${P}dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2738"/><stop offset="1" stop-color="#16141f"/></linearGradient>
   <filter id="${P}soft"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs>
 <rect width="${W}" height="${H}" fill="url(#${P}sky)"/>`;
@@ -50,7 +52,8 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" opacity="${o.toFixed(2)}"/>`;
   }
   // měsíc
-  s += `<circle cx="862" cy="92" r="90" fill="url(#${P}moonG)"/><circle cx="862" cy="92" r="34" fill="#f3efd0"/><circle cx="850" cy="84" r="6" fill="#e2dcb8"/><circle cx="872" cy="104" r="4" fill="#e2dcb8"/>`;
+  if (broken) s += `<circle cx="862" cy="92" r="34" fill="#5f5c55"/><circle cx="850" cy="84" r="6" fill="#55524c"/><circle cx="872" cy="104" r="4" fill="#55524c"/>`;
+  else s += `<circle cx="862" cy="92" r="90" fill="url(#${P}moonG)"/><circle cx="862" cy="92" r="34" fill="#f3efd0"/><circle cx="850" cy="84" r="6" fill="#e2dcb8"/><circle cx="872" cy="104" r="4" fill="#e2dcb8"/>`;
 
   // vzdálené kopce + lesy
   s += `<path d="M0 420 Q160 360 330 405 T680 395 T1000 380 V600 H0Z" fill="#2c2440"/>`;
@@ -70,7 +73,8 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   // komín (za střechou)
   s += `<rect x="606" y="165" width="40" height="95" fill="#3f3e3e"/><rect x="600" y="158" width="52" height="14" rx="3" fill="#4a4752"/><path d="M598 160 q28 -16 56 0 v4 h-56z" fill="#eeecf6"/>`;
   // kouř
-  if (css) {
+  if (broken) { /* komín nekouří */ }
+  else if (css) {
     // animovaný kouř: obláčky stoupají z komína, zvětšují se a mizí
     for (let i = 0; i < 6; i++) s += `<circle class="puff" cx="626" cy="150" r="10" fill="#d3d4d4" filter="url(#${P}soft)" style="animation-delay:-${(i * 1.1).toFixed(1)}s"/>`;
   } else {
@@ -80,7 +84,8 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   s += `<polygon points="240,308 500,128 760,308" fill="#3f3e3e"/>`;
   s += `<polygon points="276,300 500,146 724,300" fill="#353434"/>`;
   // štítové kulaté okno
-  s += `<circle cx="500" cy="235" r="60" fill="url(#${P}glowW)"/><circle cx="500" cy="235" r="27" fill="#1c1c1c"/><circle cx="500" cy="235" r="22" fill="url(#${P}warm)"/><path d="M500 213 V257 M478 235 H522" stroke="#1c1c1c" stroke-width="4"/>`;
+  s += broken ? `<circle cx="500" cy="235" r="27" fill="#1c1c1c"/><circle cx="500" cy="235" r="22" fill="url(#${P}dark)"/><path d="M486 222 l10 -6" stroke="#4a4660" stroke-width="3" stroke-linecap="round"/>` : `<circle cx="500" cy="235" r="60" fill="url(#${P}glowW)"/><circle cx="500" cy="235" r="27" fill="#1c1c1c"/><circle cx="500" cy="235" r="22" fill="url(#${P}warm)"/>`;
+  s += `<path d="M500 213 V257 M478 235 H522" stroke="#1c1c1c" stroke-width="4"/>`;
   // sníh na střeše
   s += `<path d="M228 314 L500 118 L772 314 Q770 328 754 322 L500 140 L246 322 Q230 328 228 314Z" fill="#eeecf6"/>`;
   s += `<path d="M500 118 L560 161 Q540 170 520 160 Q505 152 492 160 Q470 172 448 158 Z" fill="#eeecf6"/>`;
@@ -103,6 +108,13 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   s += `<path d="M248 318 L500 138 L752 318" fill="none" stroke="#1c1c1c" stroke-width="2"/>`;
   lights.forEach(([x, y], i) => {
     const c = PC[i % 5];
+    if (broken) {
+      // zhasnutá světýlka, jen pár jich zlobí a problikává
+      const bad = i % 11 === 4;
+      s += bad ? `<g${css ? ` class="flick" style="animation-delay:-${(i * 0.37 % 3).toFixed(2)}s"` : ''} opacity="${css ? 1 : 0.5}"><circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="8" fill="${c}" opacity=".3" filter="url(#${P}soft)"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="${c}"/></g>`
+        : `<ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="#4a4752"/>`;
+      return;
+    }
     const on = css ? 1 : (((i + Math.floor(t * 8)) % 3) !== 0 ? 1 : 0.35);
     const anim = css ? ` class="bulb" style="animation-delay:${((i * 0.23) % 1.6).toFixed(2)}s"` : '';
     s += `<g${anim} opacity="${on}"><circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="9" fill="${c}" opacity=".35" filter="url(#${P}soft)"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="${c}"/></g>`;
@@ -110,9 +122,9 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
 
   // okna
   const win = (x, y, w, h, inner) => {
-    let o = `<rect x="${x - 30}" y="${y - 30}" width="${w + 60}" height="${h + 60}" fill="url(#${P}glowW)"/>`;
+    let o = broken ? '' : `<rect x="${x - 30}" y="${y - 30}" width="${w + 60}" height="${h + 60}" fill="url(#${P}glowW)"/>`;
     o += `<rect x="${x - 7}" y="${y - 7}" width="${w + 14}" height="${h + 14}" rx="4" fill="#1c1c1c"/>`;
-    o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${P}warm)"/>` + inner;
+    o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${P}${broken ? 'dark' : 'warm'})"/>` + (broken ? `<g opacity=".35">${inner}</g><path d="M${x + 8} ${y + 22} l18 -14 M${x + 8} ${y + 34} l30 -24" stroke="#4a4660" stroke-width="3" stroke-linecap="round"/>` : inner);
     o += `<path d="M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}" stroke="#1c1c1c" stroke-width="5"/>`;
     o += `<path d="M${x - 12} ${y + h + 7} h${w + 24} v6 q-${(w + 24) / 2} 8 -${w + 24} 0z" fill="#eeecf6"/>`;
     return o;
@@ -120,13 +132,15 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   // levé okno: stromeček uvnitř
   s += win(298, 400, 100, 78, `<polygon points="330,410 306,478 354,478" fill="#1f7a43"/><circle cx="322" cy="452" r="3" fill="#a239b7"/><circle cx="338" cy="440" r="3" fill="#5c6ee2"/><circle cx="330" cy="465" r="3" fill="#21c051"/><polygon points="330,404 333,411 327,411" fill="#cba960"/><rect x="360" y="458" width="18" height="20" fill="#a239b7"/><rect x="366" y="458" width="5" height="20" fill="#cba960"/>`);
   // pravé okno: akvárium s kaprem v brýlích (z hry)
-  s += win(602, 400, 100, 78, `<rect x="640" y="444" width="54" height="34" rx="3" fill="#1c1c1c"/><rect x="643" y="447" width="48" height="28" fill="#2f3f9e"/><path d="M650 474 q-3 -10 1 -20" stroke="#21c051" stroke-width="2" fill="none"/><path d="M686 474 q3 -9 -1 -17" stroke="#21c051" stroke-width="2" fill="none"/><ellipse cx="666" cy="461" rx="10" ry="6" fill="#f0a53a"/><polygon points="675,461 683,455 683,467" fill="#f0a53a"/><rect x="657" y="458" width="7" height="3" rx="1" fill="#1c1c1c"/>`);
+  if (broken) s += win(602, 400, 100, 78, `<rect x="640" y="444" width="54" height="34" rx="3" fill="#1c1c1c"/><rect x="643" y="447" width="48" height="28" fill="#2f3f9e"/><text x="673" y="464" text-anchor="middle" font-size="5.6" font-weight="700" fill="#fff">Načítám…</text>`);
+  else s += win(602, 400, 100, 78, `<rect x="640" y="444" width="54" height="34" rx="3" fill="#1c1c1c"/><rect x="643" y="447" width="48" height="28" fill="#2f3f9e"/><path d="M650 474 q-3 -10 1 -20" stroke="#21c051" stroke-width="2" fill="none"/><path d="M686 474 q3 -9 -1 -17" stroke="#21c051" stroke-width="2" fill="none"/><ellipse cx="666" cy="461" rx="10" ry="6" fill="#f0a53a"/><polygon points="675,461 683,455 683,467" fill="#f0a53a"/><rect x="657" y="458" width="7" height="3" rx="1" fill="#1c1c1c"/>`);
 
   // neonová cedule nad dveřmi (styl cedule „Veselé Vánoce“ z hry)
+  s += broken ? `<g${css ? ' class="neonbad"' : ' opacity=".55"'}>` : '<g>';
   s += `<rect x="318" y="316" width="364" height="70" rx="14" fill="url(#${P}glowP)" opacity=".8" transform="translate(-20 -18) scale(1.11 1.5)" transform-origin="500 351"/>`;
   s += `<rect x="330" y="314" width="340" height="72" rx="13" fill="#1c1c1c" stroke="#a239b7" stroke-width="3.5" filter="url(#${P}neon)"/>`;
   s += `<text x="500" y="347" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" letter-spacing="-.3">Are you <tspan fill="#c76fdc">BRAVE</tspan></text>`;
-  s += `<text x="500" y="373" text-anchor="middle" font-size="19" font-weight="500" fill="#bebebf">enough to enter?</text>`;
+  s += `<text x="500" y="373" text-anchor="middle" font-size="19" font-weight="500" fill="#bebebf">enough to enter?</text></g>`;
 
   // dveře
   s += `<rect x="450" y="392" width="100" height="113" rx="6" fill="#1c1c1c"/>`;
@@ -138,9 +152,9 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     <circle cx="491" cy="420" r="2.5" fill="#ff4d6d"/><circle cx="510" cy="423" r="2.5" fill="#cba960"/><circle cx="508" cy="444" r="2.5" fill="#ff4d6d"/><circle cx="490" cy="442" r="2.5" fill="#5c6ee2"/>
     <path d="M495 447 l5 6 l5 -6z" fill="#ff4d6d"/>
     <circle cx="532" cy="460" r="4" fill="#cba960"/></g>`;
-  s += `<rect x="458" y="502" width="84" height="3" fill="#ffd98a" opacity=".9"/>`; // světlo pode dveřmi
+  if (!broken) s += `<rect x="458" y="502" width="84" height="3" fill="#ffd98a" opacity=".9"/>`; // světlo pode dveřmi
   // lampička u dveří
-  s += `<circle cx="438" cy="404" r="26" fill="url(#${P}glowW)"/><rect x="433" y="396" width="10" height="14" rx="2" fill="#ffd98a" stroke="#1c1c1c" stroke-width="2"/>`;
+  s += broken ? `<rect x="433" y="396" width="10" height="14" rx="2" fill="#4a4752" stroke="#1c1c1c" stroke-width="2"/>` : `<circle cx="438" cy="404" r="26" fill="url(#${P}glowW)"/><rect x="433" y="396" width="10" height="14" rx="2" fill="#ffd98a" stroke="#1c1c1c" stroke-width="2"/>`;
 
   // popředí: sníh, schod, rohožka, cestička
   s += `<path d="M0 498 Q120 482 260 500 Q380 512 500 506 Q640 500 760 504 Q880 506 1000 494 V600 H0Z" fill="#eeecf6"/>`;
@@ -165,11 +179,30 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     const yy = 330 + i * 11, ww = (yy - 290) * 0.55;
     const xx = 150 + Math.sin(i * 2.3) * ww * 0.45;
     const c = PC[i % 5];
+    if (broken) { s += `<circle cx="${xx.toFixed(1)}" cy="${yy}" r="3.4" fill="#3d4a44"/>`; continue; }
     const anim = css ? ` class="bulb" style="animation-delay:${((i * 0.31) % 1.6).toFixed(2)}s"` : '';
     const on = css ? 1 : (((i + Math.floor(t * 8)) % 3) !== 1 ? 1 : 0.35);
     s += `<g${anim} opacity="${on}"><circle cx="${xx.toFixed(1)}" cy="${yy}" r="7" fill="${c}" opacity=".35" filter="url(#${P}soft)"/><circle cx="${xx.toFixed(1)}" cy="${yy}" r="3.6" fill="${c}"/></g>`;
   }
-  s += `<polygon points="150,276 155,288 168,288 158,296 162,309 150,301 138,309 142,296 132,288 145,288" fill="#cba960"/>`;
+  if (!broken) s += `<polygon points="150,276 155,288 168,288 158,296 162,309 150,301 138,309 142,296 132,288 145,288" fill="#cba960"/>`;
+  else {
+    // Santa nabouraný do stromu: saně zapíchnuté ve stromě, hvězda spadlá do sněhu, dárky rozházené, 403
+    s += `<g transform="translate(112 520) rotate(-30)"><polygon points="0,-12 5,0 18,0 8,8 12,21 0,13 -12,21 -8,8 -18,0 -5,0" fill="#8a7440"/></g>`;
+    s += `<g${css ? ' class="crash"' : ''}><g transform="translate(198 392) rotate(-32)">
+      <path d="M-52 20 H34 q14 0 16 -14" stroke="#cba960" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-34 20 v-8 M14 20 v-8" stroke="#cba960" stroke-width="3"/>
+      <path d="M-46 -12 H22 q16 0 16 16 v8 H-40 q-10 -10 -6 -24z" fill="#d8324a"/><rect x="-44" y="-2" width="80" height="4" fill="#cba960"/>
+      <ellipse cx="-34" cy="-16" rx="12" ry="9" fill="#7a4a2a"/><rect x="-42" y="-30" width="10" height="10" fill="#5c6ee2"/><rect x="-32" y="-27" width="9" height="8" fill="#21c051"/>
+      <circle cx="-6" cy="-20" r="13" fill="#e23b4e"/><rect x="-19" y="-22" width="26" height="4" fill="#1c1c1c"/>
+      <circle cx="-4" cy="-38" r="9" fill="#f2c9a8"/><path d="M-13 -36 q9 16 18 0 q-1 -4 -18 0z" fill="#f4f4f8"/><circle cx="-1" cy="-41" r="1.4" fill="#1c1c1c"/><path d="M-6 -44 l4 2 M1 -44 l4 2" stroke="#1c1c1c" stroke-width="1.2"/>
+      <path d="M-14 -44 q6 -18 22 -8 q4 6 0 8z" fill="#e23b4e"/><rect x="-15" y="-46" width="24" height="5" rx="2.5" fill="#f4f4f8"/><circle cx="12" cy="-46" r="4" fill="#f4f4f8"/>
+      <path d="M8 -22 q14 -6 20 -18" stroke="#e23b4e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="29" cy="-41" r="4" fill="#f4f4f8"/>
+    </g></g>`;
+    for (const [x, y] of [[150, 360], [176, 352], [228, 384], [236, 402], [128, 372]]) s += `<circle cx="${x}" cy="${y}" r="${2.2}" fill="#eeecf6" opacity=".85"/>`;
+    s += `<g transform="translate(232 504) rotate(-12)"><rect x="-12" y="-11" width="22" height="18" fill="#a239b7"/><rect x="-3" y="-11" width="5" height="18" fill="#cba960"/></g>`;
+    s += `<g transform="translate(262 512) rotate(18)"><rect x="-9" y="-8" width="17" height="13" fill="#f97316"/><rect x="-2" y="-8" width="4" height="13" fill="#cba960"/></g>`;
+    s += `<g transform="translate(84 512) rotate(-8)"><rect x="-9" y="-9" width="17" height="14" fill="#5c6ee2"/><rect x="-2" y="-9" width="4" height="14" fill="#cba960"/></g>`;
+    s += `<g${css ? ' class="err"' : ''}><rect x="212" y="318" width="46" height="20" rx="10" fill="#ff4d6d"/><text x="235" y="332.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">403</text></g>`;
+  }
   s += pine(870, 525, 160, '#1f7a43', '#22a45a') + pine(945, 530, 110, '#1a6b3b', '#1f7a43');
 
   // kočka venku u dveří (z hry)

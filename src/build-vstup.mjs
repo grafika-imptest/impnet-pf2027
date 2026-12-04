@@ -9,7 +9,9 @@ const { svg } = await import(pathToFileURL(path.join(ROOT, 'src/scene.mjs')).hre
 // Na impnet.cz se načte nasazená hra, jinde (GitHub Pages náhled) upravená kopie ze složky hra/.
 const GAME_LIVE = '/www/pf2027/index.html?v=6';
 const GAME_PREVIEW = '../hra/index.html?v=' + Date.now().toString(36);
-const scene = svg({ css: true, idPrefix: 'x', wide: true });
+// vstup = rozsvícená chatka, vstup-v2 = nefunkční potemnělá chatka (opraví se až ve hře)
+for (const [DIR, broken] of [['vstup', false], ['vstup-v2', true]]) {
+const scene = svg({ css: true, idPrefix: 'x', wide: true, broken });
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
 const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg')).toString('base64');
 
@@ -45,6 +47,14 @@ const html = `<!DOCTYPE html>
   @keyframes puff { 0% { opacity:0; transform:translate(0,0) scale(.6); } 12% { opacity:.2; } 55% { opacity:.12; transform:translate(14px,-70px) scale(1.6); } 100% { opacity:0; transform:translate(4px,-150px) scale(2.6); } }
   @keyframes fall { from { transform: translate(0,0); } 50% { transform: translate(6px,315px); } to { transform: translate(0,630px); } }
   .bulb { animation: blink 1.6s ease-in-out infinite; }
+  /* nefunkční chatka: problikávající světýlka, rozbitý neon, Santa ve stromě */
+  .flick { animation: flick 3.2s steps(1) infinite; }
+  @keyframes flick { 0%,100% { opacity:0; } 8% { opacity:1; } 10% { opacity:0; } 14% { opacity:.8; } 16%,60% { opacity:0; } 62% { opacity:.6; } 64% { opacity:0; } }
+  .neonbad { animation: neonbad 4.5s steps(1) infinite; }
+  @keyframes neonbad { 0%,100% { opacity:.45; } 6% { opacity:.9; } 8% { opacity:.3; } 11% { opacity:.85; } 13%,70% { opacity:.4; } 72% { opacity:.8; } 74% { opacity:.35; } }
+  .crash { transform-box: view-box; transform-origin: 200px 400px; animation: crash 5s ease-in-out infinite; }
+  @keyframes crash { 0%,82%,100% { transform: rotate(0); } 86% { transform: rotate(2deg); } 90% { transform: rotate(-1.5deg); } 94% { transform: rotate(1deg); } }
+  .err { animation: blink 1.2s ease-in-out infinite; }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   #xdoor { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .9s cubic-bezier(.6,0,.3,1), filter .3s; cursor:pointer; }
   #xdoor:hover, #xdoor:focus-visible { filter: drop-shadow(0 0 10px #c76fdc) brightness(1.12); outline:none; }
@@ -67,7 +77,7 @@ const html = `<!DOCTYPE html>
   #game { position:fixed; inset:0; z-index:9; width:100%; height:100%; border:0; background:#141414; opacity:0; visibility:hidden; transition:opacity .9s ease-out; }
   .inside #game { opacity:1; visibility:visible; }
   .inside #stage, .inside header, .inside #cta { display:none; }
-  @media (prefers-reduced-motion: reduce) { .flake, .bulb { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .crash, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -145,6 +155,7 @@ const html = `<!DOCTYPE html>
 </body>
 </html>`;
 
-fs.mkdirSync(path.join(ROOT, 'vstup'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'vstup/index.html'), html);
-console.log('vstup/index.html ok');
+fs.mkdirSync(path.join(ROOT, DIR), { recursive: true });
+fs.writeFileSync(path.join(ROOT, DIR + '/index.html'), html);
+console.log(DIR + '/index.html ok');
+}
