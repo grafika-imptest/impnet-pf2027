@@ -22,8 +22,9 @@ const rep = [
         <span id="statusDot" class="hidden" aria-hidden="true"></span>
         <span id="statusTxt">vanoce v2026.12 / 5 chyb</span>
       </div>`],
-  // štítek nad nadpisem: zaoblený štítek, bez tečky a bez lomítka
-  [/(<span id="badge" class="mono pill[^"]*">)\s*<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>/, '$1'],
+  // štítek nad nadpisem: zaoblený štítek, místo tečky ikona aktualizace (dvě šipky v kruhu)
+  [/(<span id="badge" class="mono pill[^"]*">)\s*<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>/,
+   '$1<svg class="shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'],
   // štítek ve výsledné kartě: zaoblený štítek, bez tečky
   [/(<span class="mono pill inline-flex[^"]*">)<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>Deploy successful · PF 2027<\/span>/,
    '$1Deploy successful</span>'],
