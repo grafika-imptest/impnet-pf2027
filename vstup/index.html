@@ -39,6 +39,11 @@
   .santa { transform-box: fill-box; transform-origin: 70% 50%; animation: santa 1.9s ease-in infinite; }
   @keyframes santa { 0% { transform: translate(-60px,0); } 58% { transform: translate(0,0); } 62% { transform: translate(-9px,-4px) rotate(-9deg); } 80% { transform: translate(-38px,1px) rotate(0); } 100% { transform: translate(-60px,0); } }
   .err { animation: blink 1.2s ease-in-out infinite; }
+  /* po opravě: Santa létá zleva doprava za okraj obrazovky a zprava doleva zpátky */
+  .flyX { animation: flyX 18s linear infinite; }
+  @keyframes flyX { 0% { transform: translate(-800px,0); } 12% { transform: translate(-176px,-14px); } 25% { transform: translate(500px,6px); } 37% { transform: translate(1124px,-12px); } 50% { transform: translate(1800px,0); } 62% { transform: translate(1176px,-14px); } 75% { transform: translate(500px,8px); } 87% { transform: translate(-124px,-10px); } 100% { transform: translate(-800px,0); } }
+  .flyFace { transform-box: fill-box; transform-origin: center; animation: flyFace 18s steps(1) infinite; }
+  @keyframes flyFace { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   #xdoor { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .9s cubic-bezier(.6,0,.3,1), filter .3s; cursor:pointer; }
   #xdoor:hover, #xdoor:focus-visible { filter: drop-shadow(0 0 10px #c76fdc) brightness(1.12); outline:none; }
@@ -69,7 +74,7 @@
   .inside #exit { display:flex; }
   #exit.done { background:#a239b7; border-color:#a239b7; box-shadow:0 10px 30px rgba(162,57,183,.45); }
   .status.ok b, .status.ok { color:#6fe08f; }
-  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err, .flyX, .flyFace { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -101,7 +106,7 @@
 
 <div id="cta">
   <button id="enter" type="button">Otevřít dveře <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
-  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9d3dbq">rovnou do hry</a></small>
+  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9d9ocw">rovnou do hry</a></small>
 </div>
 <div id="flash"></div>
 <button id="exit" type="button"><span id="exitTxt">Jít ven</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg></button>
@@ -135,7 +140,7 @@
   frame(); addEventListener('resize', frame);
 
   // hru načíst dopředu, ať je po vstupu hned připravená
-  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9d3dbq";
+  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9d9ocw";
   document.getElementById('direct').href = GAME;
   const preload = () => { if (!game.src) game.src = GAME; };
   setTimeout(preload, 1200);

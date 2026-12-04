@@ -12,7 +12,7 @@ const GAME_PREVIEW = '../hra/index.html?v=' + Date.now().toString(36);
 // vstup = rozsvícená chatka, vstup-v2 = nefunkční potemnělá chatka (opraví se až ve hře)
 for (const [DIR, broken] of [['vstup', false], ['vstup-v2', true]]) {
 const scene = svg({ css: true, idPrefix: 'x', wide: true, broken });
-const fixedScene = broken ? svg({ css: true, idPrefix: 'x', wide: true }) : '';
+const fixedScene = broken ? svg({ css: true, idPrefix: 'x', wide: true, fly: true }) : '';
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
 const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg')).toString('base64');
 
@@ -57,6 +57,11 @@ const html = `<!DOCTYPE html>
   .santa { transform-box: fill-box; transform-origin: 70% 50%; animation: santa 1.9s ease-in infinite; }
   @keyframes santa { 0% { transform: translate(-60px,0); } 58% { transform: translate(0,0); } 62% { transform: translate(-9px,-4px) rotate(-9deg); } 80% { transform: translate(-38px,1px) rotate(0); } 100% { transform: translate(-60px,0); } }
   .err { animation: blink 1.2s ease-in-out infinite; }
+  /* po opravě: Santa létá zleva doprava za okraj obrazovky a zprava doleva zpátky */
+  .flyX { animation: flyX 18s linear infinite; }
+  @keyframes flyX { 0% { transform: translate(-800px,0); } 12% { transform: translate(-176px,-14px); } 25% { transform: translate(500px,6px); } 37% { transform: translate(1124px,-12px); } 50% { transform: translate(1800px,0); } 62% { transform: translate(1176px,-14px); } 75% { transform: translate(500px,8px); } 87% { transform: translate(-124px,-10px); } 100% { transform: translate(-800px,0); } }
+  .flyFace { transform-box: fill-box; transform-origin: center; animation: flyFace 18s steps(1) infinite; }
+  @keyframes flyFace { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   #xdoor { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .9s cubic-bezier(.6,0,.3,1), filter .3s; cursor:pointer; }
   #xdoor:hover, #xdoor:focus-visible { filter: drop-shadow(0 0 10px #c76fdc) brightness(1.12); outline:none; }
@@ -87,7 +92,7 @@ const html = `<!DOCTYPE html>
   .inside #exit { display:flex; }
   #exit.done { background:#a239b7; border-color:#a239b7; box-shadow:0 10px 30px rgba(162,57,183,.45); }
   .status.ok b, .status.ok { color:#6fe08f; }
-  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err, .flyX, .flyFace { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
 <body>

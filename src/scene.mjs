@@ -20,7 +20,21 @@ export function pine(x, base, h, dark, light, snow = '#eeecf6') {
 }
 
 // wide: true -> scéna pokračuje do stran a nahoru (x -700..1700, y od -400) pro široké monitory
-export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false, broken = false } = {}) {
+// saně se Santou a sobem, čelem doprava (+x)
+const SLED = `      <path d="M-52 20 H34 q14 0 16 -14" stroke="#cba960" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-34 20 v-8 M14 20 v-8" stroke="#cba960" stroke-width="3"/>
+      <path d="M-46 -12 H22 q16 0 16 16 v8 H-40 q-10 -10 -6 -24z" fill="#d8324a"/><rect x="-44" y="-2" width="80" height="4" fill="#cba960"/>
+      <ellipse cx="-34" cy="-16" rx="12" ry="9" fill="#7a4a2a"/><rect x="-42" y="-30" width="10" height="10" fill="#5c6ee2"/><rect x="-32" y="-27" width="9" height="8" fill="#21c051"/>
+      <circle cx="-6" cy="-20" r="13" fill="#e23b4e"/><rect x="-19" y="-22" width="26" height="4" fill="#1c1c1c"/>
+      <circle cx="-4" cy="-38" r="9" fill="#f2c9a8"/><path d="M-13 -36 q9 16 18 0 q-1 -4 -18 0z" fill="#f4f4f8"/><circle cx="-1" cy="-41" r="1.4" fill="#1c1c1c"/><path d="M-6 -44 l4 2 M1 -44 l4 2" stroke="#1c1c1c" stroke-width="1.2"/>
+      <path d="M-14 -44 q6 -18 22 -8 q4 6 0 8z" fill="#e23b4e"/><rect x="-15" y="-46" width="24" height="5" rx="2.5" fill="#f4f4f8"/><circle cx="12" cy="-46" r="4" fill="#f4f4f8"/>
+      <path d="M8 -22 q14 -6 20 -18" stroke="#e23b4e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="29" cy="-41" r="4" fill="#f4f4f8"/>
+      <path d="M36 2 L50 -4" stroke="#cba960" stroke-width="2"/>
+      <path d="M52 0 l-3 14 M58 1 l1 14 M66 1 l-2 14 M72 -1 l3 14" stroke="#6b4428" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="62" cy="-5" rx="15" ry="8" fill="#8a5a3a"/><path d="M72 -9 l6 -9" stroke="#8a5a3a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="80" cy="-20" r="6" fill="#8a5a3a"/><circle cx="86" cy="-18" r="2.6" fill="#ff4d6d"/><circle cx="80" cy="-22" r="1.2" fill="#1c1c1c"/>
+      <path d="M77 -25 l-3 -9 l-4 2 M74 -34 l3 -3 M81 -25 l2 -10 l4 1 M83 -35 l-3 -3" stroke="#cba960" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+
+export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false, broken = false, fly = false } = {}) {
   // broken: true -> nefunkční, potemnělá chatka (vše se teprve opraví ve hře)
   const wr = rng(1234), X0 = -700, X1 = 1700;
   const r = rng(7);
@@ -189,18 +203,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     // Santa naráží do stromu tam a zpět (jako v okně ve hře), hvězda spadlá do sněhu, dárky rozházené, 403
     s += `<g transform="translate(112 520) rotate(-30)"><polygon points="0,-12 5,0 18,0 8,8 12,21 0,13 -12,21 -8,8 -18,0 -5,0" fill="#8a7440"/></g>`;
     s += `<g transform="translate(232 306) scale(-.78 .78)"><g${css ? ' class="santa"' : ''}>
-      <path d="M-52 20 H34 q14 0 16 -14" stroke="#cba960" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-34 20 v-8 M14 20 v-8" stroke="#cba960" stroke-width="3"/>
-      <path d="M-46 -12 H22 q16 0 16 16 v8 H-40 q-10 -10 -6 -24z" fill="#d8324a"/><rect x="-44" y="-2" width="80" height="4" fill="#cba960"/>
-      <ellipse cx="-34" cy="-16" rx="12" ry="9" fill="#7a4a2a"/><rect x="-42" y="-30" width="10" height="10" fill="#5c6ee2"/><rect x="-32" y="-27" width="9" height="8" fill="#21c051"/>
-      <circle cx="-6" cy="-20" r="13" fill="#e23b4e"/><rect x="-19" y="-22" width="26" height="4" fill="#1c1c1c"/>
-      <circle cx="-4" cy="-38" r="9" fill="#f2c9a8"/><path d="M-13 -36 q9 16 18 0 q-1 -4 -18 0z" fill="#f4f4f8"/><circle cx="-1" cy="-41" r="1.4" fill="#1c1c1c"/><path d="M-6 -44 l4 2 M1 -44 l4 2" stroke="#1c1c1c" stroke-width="1.2"/>
-      <path d="M-14 -44 q6 -18 22 -8 q4 6 0 8z" fill="#e23b4e"/><rect x="-15" y="-46" width="24" height="5" rx="2.5" fill="#f4f4f8"/><circle cx="12" cy="-46" r="4" fill="#f4f4f8"/>
-      <path d="M8 -22 q14 -6 20 -18" stroke="#e23b4e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="29" cy="-41" r="4" fill="#f4f4f8"/>
-      <path d="M36 2 L50 -4" stroke="#cba960" stroke-width="2"/>
-      <path d="M52 0 l-3 14 M58 1 l1 14 M66 1 l-2 14 M72 -1 l3 14" stroke="#6b4428" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="62" cy="-5" rx="15" ry="8" fill="#8a5a3a"/><path d="M72 -9 l6 -9" stroke="#8a5a3a" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="80" cy="-20" r="6" fill="#8a5a3a"/><circle cx="86" cy="-18" r="2.6" fill="#ff4d6d"/><circle cx="80" cy="-22" r="1.2" fill="#1c1c1c"/>
-      <path d="M77 -25 l-3 -9 l-4 2 M74 -34 l3 -3 M81 -25 l2 -10 l4 1 M83 -35 l-3 -3" stroke="#cba960" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+${SLED}
     </g></g>`;
     for (const [x, y] of [[150, 318], [178, 282], [184, 300], [140, 290], [170, 326]]) s += `<circle cx="${x}" cy="${y}" r="${2.2}" fill="#eeecf6" opacity=".85"/>`;
     s += `<g transform="translate(232 504) rotate(-12)"><rect x="-12" y="-11" width="22" height="18" fill="#a239b7"/><rect x="-3" y="-11" width="5" height="18" fill="#cba960"/></g>`;
@@ -212,6 +215,9 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
 
   // kočka venku u dveří (z hry)
   s += `<g transform="translate(424 506) scale(-.85 .85)"><path d="M18 2 q22 -2 16 -26" stroke="#4a4752" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-8" rx="17" ry="14" fill="#4a4752"/><circle cx="0" cy="-28" r="12" fill="#4a4752"/><polygon points="-11,-34 -9,-48 -2,-38" fill="#4a4752"/><polygon points="11,-34 9,-48 2,-38" fill="#4a4752"/><circle cx="-4.5" cy="-29" r="2.5" fill="#21c051"/><circle cx="4.5" cy="-29" r="2.5" fill="#21c051"/><path d="M-2 -23 l2 2 l2 -2" stroke="#c76fdc" stroke-width="1.4" fill="none"/></g>`;
+
+  // opravené Vánoce: Santa létá oblohou zleva doprava až za okraj a zprava doleva zpátky, dokola
+  if (fly && css) s += `<g class="flyX"><g transform="translate(0 82) scale(.62)"><g class="flyFace">${SLED}</g></g></g>`;
 
   // padající sníh
   const sr = rng(42);
