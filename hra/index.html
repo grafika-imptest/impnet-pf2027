@@ -543,7 +543,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--purpleL);outline-of
     <button id="btnBrave" class="ctl card locked mt-2.5 flex w-full items-center justify-center gap-3 rounded-xl p-3.5" aria-disabled="true">
       <span class="ico grid h-10 w-10 shrink-0 place-items-center rounded-full">
         <svg id="icoLock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <svg id="icoGo" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg id="icoGo" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </span>
       <span class="text-left"><span class="block text-[18px] font-bold leading-tight text-white">BE BRAVE!</span><span id="braveSub" class="sub mono block text-[11px] text-[#bebebf]">Nejdřív oprav 4 chyby nahoře</span></span>
     </button>
@@ -594,7 +594,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--purpleL);outline-of
       <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
         <button id="shareBtn" class="btn-primary pill flex flex-1 items-center justify-between gap-3 py-2 pl-5 pr-2 text-[15px] font-bold">
           <span id="shareLbl" class="whitespace-nowrap">Pošli hru dál</span>
-          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </button>
         <button id="resetBtn" class="btn-ghost pill flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-5 py-3 text-[15px] font-bold text-white">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Rozbít a opravit znovu
@@ -738,7 +738,7 @@ function ask({title, text, options, onPick}){
   options.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt card flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left';
     const l = document.createElement('span'); l.innerHTML = '<span class="block text-[15px] font-bold text-white"></span><span class="mono block text-[11px] text-[#bebebf]"></span>';
     l.children[0].textContent = o.label; l.children[1].textContent = o.sub || ''; b.appendChild(l);
-    b.insertAdjacentHTML('beforeend', '<span class="arrow shrink-0" style="width:26px;height:26px;background:#292929;color:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>');
+    b.insertAdjacentHTML('beforeend', '<span class="arrow shrink-0" style="width:26px;height:26px;background:#292929;color:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7M8 7h9v9"/></svg></span>');
     b.addEventListener('click', () => onPick(i, b)); box.appendChild(b); });
   askL.classList.add('show'); askL.setAttribute('aria-hidden', 'false'); setTimeout(() => box.firstChild && box.firstChild.focus({preventScroll:true}), 350);
 }

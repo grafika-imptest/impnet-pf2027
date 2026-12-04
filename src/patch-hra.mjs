@@ -86,5 +86,12 @@ for (const [a, b] of rep) {
   if (n !== 1) throw new Error(`${n}× ${String(a).slice(0, 80)}`);
   s = s.replace(a, typeof a === 'string' ? () => b : b); // u regexu funguje $1
 }
+// šipky na tlačítkách: šikmá tenká šipka ↗ jako na bravesystem.cz
+{
+  const re = /stroke-width="[\d.]+" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"\/>/g;
+  const n = (s.match(re) || []).length;
+  if (n !== 3) throw new Error(n + '× šipka');
+  s = s.replace(re, 'stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7M8 7h9v9"/>');
+}
 fs.writeFileSync(P, s);
 console.log('hra ok');

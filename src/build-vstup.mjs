@@ -9,7 +9,7 @@ const { svg } = await import(pathToFileURL(path.join(ROOT, 'src/scene.mjs')).hre
 // Na impnet.cz se načte nasazená hra, jinde (GitHub Pages náhled) upravená kopie ze složky hra/.
 const GAME_LIVE = '/www/pf2027/index.html?v=6';
 const GAME_PREVIEW = '../hra/index.html?v=' + Date.now().toString(36);
-const scene = svg({ css: true, idPrefix: 'x' });
+const scene = svg({ css: true, idPrefix: 'x', wide: true });
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
 const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg')).toString('base64');
 
@@ -55,9 +55,9 @@ const html = `<!DOCTYPE html>
   .status b { font-weight:500; }
   .sl { color:var(--purple); font-weight:700; }
   #cta { position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:10px; transition:opacity .4s; }
-  #enter { font:700 16px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:var(--purple); border:0; border-radius:999px; padding:15px 18px 15px 26px; display:flex; align-items:center; gap:14px; cursor:pointer; box-shadow:0 10px 30px rgba(162,57,183,.45); }
-  #enter span { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--purple); transition:transform .25s; }
-  #enter:hover span { transform:translateX(3px); }
+  #enter { font:700 16px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:var(--purple); border:0; border-radius:999px; padding:16px 26px 16px 30px; display:flex; align-items:center; gap:22px; cursor:pointer; box-shadow:0 10px 30px rgba(162,57,183,.45); }
+  #enter span { display:grid; place-items:center; width:18px; height:18px; color:#fff; transition:transform .25s; }
+  #enter:hover span { transform:translate(2px,-2px); }
   #cta small { font:500 12px/1.4 'JetBrains Mono',monospace; color:#5a5470; }
   #cta small a { color:#5a5470; }
   .open #cta, .open header { opacity:0; pointer-events:none; }
@@ -79,7 +79,7 @@ const html = `<!DOCTYPE html>
 <div id="stage"><div id="cam">${scene}</div></div>
 
 <div id="cta">
-  <button id="enter" type="button">Otevřít dveře <span aria-hidden="true">&rarr;</span></button>
+  <button id="enter" type="button">Otevřít dveře <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
   <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="${GAME_PREVIEW}">rovnou do hry</a></small>
 </div>
 <div id="flash"></div>
@@ -101,7 +101,9 @@ const html = `<!DOCTYPE html>
     const a = innerWidth / innerHeight;
     if (a < 0.8) { svg.setAttribute('viewBox', '282 -140 436 740'); svg.setAttribute('preserveAspectRatio', 'xMidYMax meet'); }
     else if (a < 1.3) { svg.setAttribute('viewBox', '120 0 760 600'); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); }
-    else { svg.setAttribute('viewBox', '0 0 1000 600'); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); }
+    else if (a < 1000 / 550) { svg.setAttribute('viewBox', '0 0 1000 600'); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); }
+    // široké monitory: nad střechou nechat místo, scéna pokračuje do stran
+    else { const w = 550 * a; svg.setAttribute('viewBox', (500 - w / 2).toFixed(1) + ' 50 ' + w.toFixed(1) + ' 550'); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); }
   }
   frame(); addEventListener('resize', frame);
 

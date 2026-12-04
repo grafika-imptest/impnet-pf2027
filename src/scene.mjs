@@ -19,12 +19,14 @@ export function pine(x, base, h, dark, light, snow = '#eeecf6') {
   return out;
 }
 
-export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H] } = {}) {
+// wide: true -> scéna pokračuje do stran a nahoru (x -700..1700, y od -400) pro široké monitory
+export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false } = {}) {
+  const wr = rng(1234), X0 = -700, X1 = 1700;
   const r = rng(7);
   const P = idPrefix;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" font-family="'Space Grotesk',Arial,sans-serif">
 <defs>
-  <linearGradient id="${P}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0c1a"/><stop offset=".65" stop-color="#241a36"/><stop offset="1" stop-color="#3a2747"/></linearGradient>
+  <linearGradient id="${P}sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#0f0c1a"/><stop offset=".65" stop-color="#241a36"/><stop offset="1" stop-color="#3a2747"/></linearGradient>
   <linearGradient id="${P}warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f98a2e"/></linearGradient>
   <radialGradient id="${P}glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
   <radialGradient id="${P}glowP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a239b7" stop-opacity=".55"/><stop offset="1" stop-color="#a239b7" stop-opacity="0"/></radialGradient>
@@ -33,6 +35,14 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H] } = {
   <filter id="${P}soft"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs>
 <rect width="${W}" height="${H}" fill="url(#${P}sky)"/>`;
+  if (wide) {
+    s += `<rect x="${X0}" y="-400" width="${X1 - X0}" height="${H + 400}" fill="url(#${P}sky)"/>`;
+    for (let i = 0; i < 160; i++) {
+      const x = X0 + wr() * (X1 - X0), y = -400 + wr() * 730;
+      if (x > 0 && x < W && y > 0) continue;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.6 + wr() * 1.3).toFixed(1)}" fill="#fff" opacity="${(0.35 + wr() * 0.6).toFixed(2)}"/>`;
+    }
+  }
 
   // hvězdy
   for (let i = 0; i < 70; i++) {
@@ -45,7 +55,12 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H] } = {
   // vzdálené kopce + lesy
   s += `<path d="M0 420 Q160 360 330 405 T680 395 T1000 380 V600 H0Z" fill="#2c2440"/>`;
   for (const [x, h] of [[40, 90], [95, 120], [210, 80], [780, 85], [850, 115], [950, 95], [905, 70]]) s += pine(x, 430, h, '#1a3a2e', '#1f4636', '#cfcbe0');
+  if (wide) {
+    s += `<path d="M${X0} 395 C-400 380 -80 450 0 420 V600 H${X0}Z" fill="#2c2440"/><path d="M1000 380 C1140 420 1300 385 1500 392 S1650 400 ${X1} 398 V600 H1000Z" fill="#2c2440"/>`;
+    for (const [x, h] of [[-660, 95], [-560, 120], [-470, 80], [-380, 110], [-260, 90], [-170, 125], [-80, 85], [1060, 100], [1140, 80], [1240, 120], [1330, 90], [1420, 115], [1520, 85], [1610, 105]]) s += pine(x, 430, h, '#1a3a2e', '#1f4636', '#cfcbe0');
+  }
   s += `<path d="M0 455 Q200 425 420 450 T820 440 T1000 445 V600 H0Z" fill="#cfcbe0" opacity=".9"/>`;
+  if (wide) s += `<path d="M${X0} 445 C-450 420 -200 485 0 455 V600 H${X0}Z" fill="#cfcbe0" opacity=".9"/><path d="M1000 445 C1000 465 1150 432 1400 445 S1600 436 ${X1} 440 V600 H1000Z" fill="#cfcbe0" opacity=".9"/>`;
 
   // ---- DŮM ----
   const bx = 270, bw = 460, by = 300, bh = 205; // tělo
@@ -125,6 +140,12 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H] } = {
   // popředí: sníh, schod, rohožka, cestička
   s += `<path d="M0 498 Q120 482 260 500 Q380 512 500 506 Q640 500 760 504 Q880 506 1000 494 V600 H0Z" fill="#eeecf6"/>`;
   s += `<path d="M0 540 Q250 524 500 536 T1000 528 V600 H0Z" fill="#dcd9e8"/>`;
+  if (wide) {
+    s += `<path d="M${X0} 505 C-450 490 -120 514 0 498 V600 H${X0}Z" fill="#eeecf6"/><path d="M1000 494 C1120 482 1250 506 1450 500 S1650 494 ${X1} 500 V600 H1000Z" fill="#eeecf6"/>`;
+    s += `<path d="M${X0} 535 C-400 548 -250 556 0 540 V600 H${X0}Z" fill="#dcd9e8"/><path d="M1000 528 C1250 508 1450 530 ${X1} 536 V600 H1000Z" fill="#dcd9e8"/>`;
+    s += pine(-140, 528, 170, '#1f7a43', '#22a45a') + pine(-60, 532, 105, '#1a6b3b', '#1f7a43') + pine(-420, 526, 140, '#1f7a43', '#22a45a') + pine(-560, 532, 95, '#1a6b3b', '#1f7a43');
+    s += pine(1080, 528, 130, '#1a6b3b', '#1f7a43') + pine(1330, 525, 175, '#1f7a43', '#22a45a') + pine(1420, 532, 110, '#1a6b3b', '#1f7a43') + pine(1600, 528, 140, '#1f7a43', '#22a45a');
+  }
   s += `<path d="M444 504 h112 l8 12 h-128z" fill="#c9c5da"/>`;
   s += `<rect x="462" y="507" width="76" height="9" rx="3" fill="#1c1c1c"/><text x="500" y="514.5" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace" font-size="7.5" font-weight="700" fill="#21c051">be.brave()</text>`;
   // stopy ve sněhu
@@ -163,6 +184,13 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H] } = {
       const x = x0 + 7 * Math.sin(2 * Math.PI * (t * k + ph));
       s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" opacity="${o}"/>`;
     }
+  }
+  if (wide) for (let i = 0; i < 170; i++) {
+    const x0 = X0 + wr() * (X1 - X0), rr = 1.1 + wr() * 2.6, ph = wr(), k = rr > 2.6 ? 2 : 1, o = (0.55 + wr() * 0.45).toFixed(2);
+    if (x0 > 0 && x0 < W) continue;
+    const dur = (k === 2 ? 6 : 11) + wr() * 3;
+    if (css) s += `<circle class="flake" cx="${x0.toFixed(1)}" cy="-10" r="${rr.toFixed(1)}" fill="#fff" opacity="${o}" style="animation-duration:${dur.toFixed(1)}s;animation-delay:-${(ph * dur).toFixed(1)}s"/>`;
+    else s += `<circle cx="${x0.toFixed(1)}" cy="${(wr() * 600).toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff" opacity="${o}"/>`;
   }
   s += `</g></svg>`;
   return s;
