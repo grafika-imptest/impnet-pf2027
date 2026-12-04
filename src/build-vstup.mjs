@@ -9,8 +9,8 @@ const { svg } = await import(pathToFileURL(path.join(ROOT, 'src/scene.mjs')).hre
 // Na impnet.cz se načte nasazená hra, jinde (GitHub Pages náhled) upravená kopie ze složky hra/.
 const GAME_LIVE = '/www/pf2027/index.html?v=6';
 const GAME_PREVIEW = '../hra/index.html?v=' + Date.now().toString(36);
-// vstup = rozsvícená chatka, vstup-v2 = nefunkční potemnělá chatka (opraví se až ve hře)
-for (const [DIR, broken] of [['vstup', false], ['vstup-v2', true]]) {
+// hlavní: vstup = nefunkční potemnělá chatka, po dohrání hry opravená; vstup-v1 = původní rozsvícená chatka
+for (const [DIR, broken] of [['vstup', true], ['vstup-v1', false]]) {
 const scene = svg({ css: true, idPrefix: 'x', wide: true, broken });
 const fixedScene = broken ? svg({ css: true, idPrefix: 'x', wide: true, fly: true }) : '';
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
@@ -190,12 +190,16 @@ ${broken ? `<template id="fixedScene">${fixedScene}</template>` : ''}
     }
     if (done) {
       const st = document.querySelector('.status');
+      // opravená chaloupka: za dveřmi zase hoří krb, vstup přes teplé světlo
+      flash.style.background = 'radial-gradient(circle at 50% 55%, #ffd98a 0%, #f98a2e 35%, #141414 75%)';
       st.classList.add('ok'); st.innerHTML = '<b>vanoce v2027.0 <span class="sl">/</span> </b>0 chyb ✓';
       document.querySelector('#enter').firstChild.textContent = 'Zpátky dovnitř ';
     }
     cam.style.transition = 'none'; cam.style.transform = '';
     document.body.classList.remove('inside', 'open');
     flash.style.transition = 'none'; flash.style.opacity = '0';
+    // po návratu vrátit plynulé přechody pro další vstup (záblesk i zoom)
+    requestAnimationFrame(() => requestAnimationFrame(() => { flash.style.transition = ''; }));
     history.replaceState(null, '', location.pathname + location.search);
   }
   exitBtn.addEventListener('click', exit);

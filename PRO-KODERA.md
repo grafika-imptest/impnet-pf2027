@@ -68,4 +68,8 @@ Průchod: e-mail → `vstup/` (domek, otevření dveří) → `hra/index.html`. 
 ## Tlačítko „Jít ven“ a opravená chaloupka
 Uvnitř (při hře) je vlevo dole tlačítko „Jít ven“, které vrátí návštěvníka před chaloupku.
 Když hra ohlásí opravení všech chyb (`postMessage({ pf2027: 'done' })` z `hra/index.html`), tlačítko se změní na
-„Jít ven, už to funguje“ a ve `vstup-v2` se venku ukáže rozsvícená, opravená chaloupka. Funguje jen s upravenou hrou z `hra/index.html`.
+„Jít ven, už to funguje“ a venku se ukáže rozsvícená, opravená chaloupka (s létajícím Santou). Funguje jen s upravenou hrou z `hra/index.html`.
+
+## Verze vstupu (od 4. 12. 2026)
+- `vstup/` = **hlavní**: nefunkční potemnělá chatka (Santa naráží do stromu), po dohrání hry opravená. Tohle se nasazuje na `/vanocni-hra`.
+- `vstup-v1/` = původní rozsvícená chatka (jen pro porovnání). `vstup-v2/` jen přesměruje na `vstup/`.
