@@ -759,7 +759,7 @@ function progress(){
   const n = S.tree + S.carp + S.fire + S.santa + S.xmas; $('#progTxt').textContent = 'Nasazeno ' + n + '/5';
   $$('.seg').forEach((s, i) => s.classList.toggle('on', i < n));
   const bugs = 5 - n; $('#statusTxt').textContent = bugs ? 'vanoce v2026.12 / ' + bugs + (bugs === 1 ? ' chyba' : bugs < 5 ? ' chyby' : ' chyb') : 'vanoce v2027.0 / 0 chyb ✓';
-  $('#statusDot').style.color = bugs ? '#ff4d6d' : '#21c051';
+  $('#statusDot').style.color = bugs ? '#ff4d6d' : '#21c051'; if (!bugs && window.parent !== window) { try { parent.postMessage({ pf2027: 'done' }, '*'); } catch (e) {} }
   const ready = ready4() && !S.xmas; app.classList.toggle('gifts-ready', ready);
   btnBrave.classList.toggle('locked', !ready && !S.xmas); btnBrave.classList.toggle('ready', ready); btnBrave.setAttribute('aria-disabled', String(!ready));
   $('#icoLock').classList.toggle('hidden', ready || S.xmas); $('#icoGo').classList.toggle('hidden', !(ready || S.xmas));

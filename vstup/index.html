@@ -61,6 +61,14 @@
   #game { position:fixed; inset:0; z-index:9; width:100%; height:100%; border:0; background:#141414; opacity:0; visibility:hidden; transition:opacity .9s ease-out; }
   .inside #game { opacity:1; visibility:visible; }
   .inside #stage, .inside header, .inside #cta { display:none; }
+  /* tlačítko Jít ven (jen uvnitř) */
+  #exit { position:fixed; left:clamp(12px,2.4vw,24px); bottom:max(16px, env(safe-area-inset-bottom)); z-index:10; display:none; align-items:center; gap:12px; font:700 14px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:rgba(28,28,28,.88); border:1px solid #3f3e3e; border-radius:999px; padding:12px 18px 12px 20px; cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:background .25s, border-color .25s, box-shadow .25s; }
+  #exit svg { transition:transform .25s; }
+  #exit:hover { border-color:#a239b7; }
+  #exit:hover svg { transform:translate(-2px,2px); }
+  .inside #exit { display:flex; }
+  #exit.done { background:#a239b7; border-color:#a239b7; box-shadow:0 10px 30px rgba(162,57,183,.45); }
+  .status.ok b, .status.ok { color:#6fe08f; }
   @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
@@ -93,21 +101,27 @@
 
 <div id="cta">
   <button id="enter" type="button">Otevřít dveře <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
-  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9cwuee">rovnou do hry</a></small>
+  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9d3dbq">rovnou do hry</a></small>
 </div>
 <div id="flash"></div>
+<button id="exit" type="button"><span id="exitTxt">Jít ven</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg></button>
+
 <iframe id="game" title="Vánoční hra PF 2027" allow="autoplay; fullscreen; clipboard-write; web-share" loading="lazy"></iframe>
 
 <script>
 (() => {
-  const svg = document.querySelector('#cam svg');
+  let svg = document.querySelector('#cam svg');
   const cam = document.getElementById('cam');
-  const door = document.getElementById('xdoor');
+  let door = document.getElementById('xdoor');
   const game = document.getElementById('game');
   const flash = document.getElementById('flash');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  door.setAttribute('role', 'button'); door.setAttribute('tabindex', '0');
-  door.setAttribute('aria-label', 'Otevřít dveře a vstoupit do hry');
+  function bindDoor() {
+    door.setAttribute('role', 'button'); door.setAttribute('tabindex', '0');
+    door.setAttribute('aria-label', 'Otevřít dveře a vstoupit do hry');
+    door.addEventListener('click', enter);
+    door.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
+  }
 
   // výřez scény podle poměru stran: na mobilu přiblížit domek
   function frame() {
@@ -121,7 +135,7 @@
   frame(); addEventListener('resize', frame);
 
   // hru načíst dopředu, ať je po vstupu hned připravená
-  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9cwuee";
+  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9d3dbq";
   document.getElementById('direct').href = GAME;
   const preload = () => { if (!game.src) game.src = GAME; };
   setTimeout(preload, 1200);
@@ -146,9 +160,39 @@
       history.replaceState(null, '', '#uvnitr');
     }, 2100);
   }
-  door.addEventListener('click', enter);
-  door.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
+  bindDoor();
   document.getElementById('enter').addEventListener('click', enter);
+
+  // hra hlásí dohrání -> venku už vše funguje
+  let done = false;
+  const exitBtn = document.getElementById('exit');
+  addEventListener('message', e => {
+    if (!e.data || e.data.pf2027 !== 'done' || done) return;
+    done = true;
+    exitBtn.classList.add('done');
+    document.getElementById('exitTxt').textContent = 'Jít ven, už to funguje';
+  });
+
+  // Jít ven: zpátky před chaloupku (po dohrání opravenou)
+  function exit() {
+    busy = false;
+    const tpl = document.getElementById('fixedScene');
+    if (done && tpl) {
+      cam.innerHTML = tpl.innerHTML; tpl.remove();
+      svg = cam.querySelector('svg'); door = document.getElementById('xdoor');
+      bindDoor(); frame();
+    }
+    if (done) {
+      const st = document.querySelector('.status');
+      st.classList.add('ok'); st.innerHTML = '<b>vanoce v2027.0 <span class="sl">/</span> </b>0 chyb ✓';
+      document.querySelector('#enter').firstChild.textContent = 'Zpátky dovnitř ';
+    }
+    cam.style.transition = 'none'; cam.style.transform = '';
+    document.body.classList.remove('inside', 'open');
+    flash.style.transition = 'none'; flash.style.opacity = '0';
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  exitBtn.addEventListener('click', exit);
   // přímý odkaz #uvnitr = rovnou hra
   if (location.hash === '#uvnitr') { preload(); document.body.classList.add('inside'); }
 })();

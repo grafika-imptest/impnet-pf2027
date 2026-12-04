@@ -32,6 +32,8 @@ const rep = [
   ["'vanoce v2026.12 · ' + bugs", "'vanoce v2026.12 / ' + bugs"],
   ["'vanoce v2027.0 · 0 chyb ✓'", "'vanoce v2027.0 / 0 chyb ✓'"],
   ["$('#statusDot').style.background = bugs", "$('#statusDot').style.color = bugs"],
+  // hotovo: vstupní stránka (rodič iframe) se dozví, že venku už má být vše opravené
+  ["$('#statusDot').style.color = bugs ? '#ff4d6d' : '#21c051';", "$('#statusDot').style.color = bugs ? '#ff4d6d' : '#21c051'; if (!bugs && window.parent !== window) { try { parent.postMessage({ pf2027: 'done' }, '*'); } catch (e) {} }"],
   // blikání lomítka místo pulzujícího stínu tečky
   ['@keyframes dot{0%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}100%{box-shadow:0 0 0 8px rgba(255,77,109,0)}}',
    '@keyframes dot{0%,100%{opacity:1}50%{opacity:.25}}'],
