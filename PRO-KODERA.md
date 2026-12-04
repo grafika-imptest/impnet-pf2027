@@ -59,3 +59,8 @@ Hra se začne přednačítat 1,2 s po otevření stránky, aby po vstupu naběhl
 ## E-mail (pro rozesílku, ne pro web)
 `pf2027-email.html` + složka `img/`. Obrázky nahrát do rozesílacího nástroje nebo na CDN a přepsat cesty `img/…`.
 Proměnné `{{osloveni}}` a `{{odhlaseni_url}}` přemapovat na značky rozesílacího nástroje.
+
+## Maketa na GitHub Pages (jen náhled)
+`index.html` v kořeni je **maketa**, ne soubor k nasazení. Generuje ji `node src/build-maketa.mjs` z `pf2027-email.html`:
+odkazy na domek vedou na `vstup/` místo `https://www.impnet.cz/vanocni-hra`, oslovení a odhlášení jsou bez zástupných textů.
+Průchod: e-mail → `vstup/` (domek, otevření dveří) → `hra/index.html`. Pro rozesílku vždy použijte `pf2027-email.html`.
