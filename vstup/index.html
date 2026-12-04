@@ -92,7 +92,7 @@
 
 <div id="cta">
   <button id="enter" type="button">Otevřít dveře <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
-  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9cp8rk">rovnou do hry</a></small>
+  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="../hra/index.html?v=mx9ct8ar">rovnou do hry</a></small>
 </div>
 <div id="flash"></div>
 <iframe id="game" title="Vánoční hra PF 2027" allow="autoplay; fullscreen; clipboard-write; web-share" loading="lazy"></iframe>
@@ -120,7 +120,7 @@
   frame(); addEventListener('resize', frame);
 
   // hru načíst dopředu, ať je po vstupu hned připravená
-  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9cp8rk";
+  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? "/www/pf2027/index.html?v=6" : "../hra/index.html?v=mx9ct8ar";
   document.getElementById('direct').href = GAME;
   const preload = () => { if (!game.src) game.src = GAME; };
   setTimeout(preload, 1200);

@@ -73,7 +73,7 @@ const html = `<!DOCTYPE html>
   #cta small { font:500 12px/1.4 'Space Grotesk',sans-serif; color:#5a5470; }
   #cta small a { color:#5a5470; }
   .open #cta, .open header { opacity:0; pointer-events:none; }
-  #flash { position:fixed; inset:0; z-index:8; pointer-events:none; opacity:0; background:radial-gradient(circle at 50% 55%, #ffd98a 0%, #f98a2e 35%, #141414 75%); transition:opacity .7s ease-in; }
+  #flash { position:fixed; inset:0; z-index:8; pointer-events:none; opacity:0; background:${broken ? 'radial-gradient(circle at 50% 55%, #2a2738 0%, #16141f 45%, #0b0a10 80%)' : 'radial-gradient(circle at 50% 55%, #ffd98a 0%, #f98a2e 35%, #141414 75%)'}; transition:opacity .7s ease-in; }
   #game { position:fixed; inset:0; z-index:9; width:100%; height:100%; border:0; background:#141414; opacity:0; visibility:hidden; transition:opacity .9s ease-out; }
   .inside #game { opacity:1; visibility:visible; }
   .inside #stage, .inside header, .inside #cta { display:none; }

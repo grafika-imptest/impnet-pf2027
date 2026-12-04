@@ -144,7 +144,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
 
   // dveře
   s += `<rect x="450" y="392" width="100" height="113" rx="6" fill="#1c1c1c"/>`;
-  s += `<rect id="${P}doorLight" x="458" y="400" width="84" height="105" rx="3" fill="url(#${P}warm)"/>`;
+  s += `<rect id="${P}doorLight" x="458" y="400" width="84" height="105" rx="3" fill="url(#${P}${broken ? 'dark' : 'warm'})"/>`;
   s += `<g id="${P}door"><rect x="458" y="400" width="84" height="105" rx="3" fill="#a239b7"/>
     <rect x="466" y="410" width="30" height="40" rx="3" fill="#8a2f9c"/><rect x="504" y="410" width="30" height="40" rx="3" fill="#8a2f9c"/>
     <rect x="466" y="458" width="30" height="40" rx="3" fill="#8a2f9c"/><rect x="504" y="458" width="30" height="40" rx="3" fill="#8a2f9c"/>
