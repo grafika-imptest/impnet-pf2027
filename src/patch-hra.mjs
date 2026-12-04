@@ -15,7 +15,7 @@ const label = (color, inner, id = '') =>
 const rep = [
   // logo: IMPnet / BRAVE lockup místo PNG loga + pilulky „Be Brave · PF 2027“
   [/<img src="data:image\/png;base64,[^"]+" alt="IMPnet" width="196" height="54" class="h-8 w-auto sm:h-9">\s*<span class="pill hidden[^>]*>Be Brave · PF 2027<\/span>/,
-   `<img src="${logo}" alt="IMPnet / BRAVE" width="271" height="48" class="h-8 w-auto sm:h-9">`],
+   `<img src="${logo}" alt="IMPnet / BRAVE" width="271" height="48" class="w-auto" style="height:clamp(40px,4.2vw,54px)">`],
   // stavový řádek: bez pilulky a tečky
   [/<div class="mono pill hidden items-center gap-2 border border-\[#3f3e3e\] bg-\[#1c1c1c\] px-3 py-1\.5 text-\[11px\] text-\[#bebebf\] md:flex">\s*<span id="statusDot" class="statusDot h-2 w-2 rounded-full bg-\[#ff4d6d\]"><\/span>\s*<span id="statusTxt">vanoce v2026\.12 · 5 chyb<\/span>\s*<\/div>/,
    `<div class="mono hidden items-center gap-2 text-[12px] text-[#bebebf] md:flex">
@@ -75,7 +75,7 @@ const rep = [
 // ---- patička: obrysový nápis BE BRAVE (img/be-brave-outline.svg) místo plného textu ----
 {
   let w = fs.readFileSync(path.join(ROOT, 'img/be-brave-outline.svg'), 'utf8').trim();
-  w = w.replace('<svg width="194" height="24"', '<svg class="mx-auto block" style="width:min(100%,900px);height:auto" role="img" aria-label="BE BRAVE"')
+  w = w.replace('<svg width="194" height="24"', '<svg class="mx-auto block" style="width:min(100%,900px);height:auto;opacity:.3" role="img" aria-label="BE BRAVE"')
        .replace(/stroke="white"/g, 'stroke="white" vector-effect="non-scaling-stroke" stroke-width="1.5"');
   rep.push(['<div class="wordmark text-[clamp(56px,17vw,220px)]" aria-hidden="true">BE BRAVE</div>', w]);
 }
