@@ -8,7 +8,7 @@ const { svg } = await import(pathToFileURL(path.join(ROOT, 'src/scene.mjs')).hre
 
 // Na impnet.cz se načte nasazená hra, jinde (GitHub Pages náhled) upravená kopie ze složky hra/.
 const GAME_LIVE = '/www/pf2027/index.html?v=6';
-const GAME_PREVIEW = '../hra/index.html';
+const GAME_PREVIEW = '../hra/index.html?v=' + Date.now().toString(36);
 const scene = svg({ css: true, idPrefix: 'x' });
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
 const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg')).toString('base64');
