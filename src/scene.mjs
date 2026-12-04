@@ -34,6 +34,19 @@ const SLED = `      <path d="M-52 20 H34 q14 0 16 -14" stroke="#cba960" stroke-w
       <circle cx="80" cy="-20" r="6" fill="#8a5a3a"/><circle cx="86" cy="-18" r="2.6" fill="#ff4d6d"/><circle cx="80" cy="-22" r="1.2" fill="#1c1c1c"/>
       <path d="M77 -25 l-3 -9 l-4 2 M74 -34 l3 -3 M81 -25 l2 -10 l4 1 M83 -35 l-3 -3" stroke="#cba960" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
 
+// Santa naráží do stromu (2× za smyčku GIFu): [podíl, x, y, rotace] jako @keyframes santa ve vstupu
+const BUMP = [[0, -60, 0, 0], [.58, 0, 0, 0], [.62, -9, -4, -9], [.80, -38, 1, 0], [1, -60, 0, 0]];
+function bumpAt(p) {
+  for (let k = 1; k < BUMP.length; k++) if (p <= BUMP[k][0]) {
+    const [a, b] = [BUMP[k - 1], BUMP[k]], f = (p - a[0]) / (b[0] - a[0]);
+    return [1, 2, 3].map(j => a[j] + (b[j] - a[j]) * f);
+  }
+  return BUMP[0].slice(1);
+}
+// problikávání (rozbitá světýlka a neon) podle snímku
+const flickAt = (t, seed) => { const f = Math.floor(t * 40 + seed * 7) % 13; return f === 2 || f === 4 || f === 9 ? 1 : 0.12; };
+const neonAt = t => { const f = Math.floor(t * 40) % 20; return f === 3 || f === 5 || f === 14 ? 0.95 : 0.45; };
+
 export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide = false, broken = false, fly = false } = {}) {
   // broken: true -> nefunkční, potemnělá chatka (vše se teprve opraví ve hře)
   const wr = rng(1234), X0 = -700, X1 = 1700;
@@ -125,7 +138,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     if (broken) {
       // zhasnutá světýlka, jen pár jich zlobí a problikává
       const bad = i % 11 === 4;
-      s += bad ? `<g${css ? ` class="flick" style="animation-delay:-${(i * 0.37 % 3).toFixed(2)}s"` : ''} opacity="${css ? 1 : 0.5}"><circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="8" fill="${c}" opacity=".3" filter="url(#${P}soft)"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="${c}"/></g>`
+      s += bad ? `<g${css ? ` class="flick" style="animation-delay:-${(i * 0.37 % 3).toFixed(2)}s"` : ''} opacity="${css ? 1 : flickAt(t, i)}"><circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="8" fill="${c}" opacity=".3" filter="url(#${P}soft)"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="${c}"/></g>`
         : `<ellipse cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" rx="4" ry="5.5" fill="#4a4752"/>`;
       return;
     }
@@ -150,7 +163,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   else s += win(602, 400, 100, 78, `<rect x="640" y="444" width="54" height="34" rx="3" fill="#1c1c1c"/><rect x="643" y="447" width="48" height="28" fill="#2f3f9e"/><path d="M650 474 q-3 -10 1 -20" stroke="#21c051" stroke-width="2" fill="none"/><path d="M686 474 q3 -9 -1 -17" stroke="#21c051" stroke-width="2" fill="none"/><ellipse cx="666" cy="461" rx="10" ry="6" fill="#f0a53a"/><polygon points="675,461 683,455 683,467" fill="#f0a53a"/><rect x="657" y="458" width="7" height="3" rx="1" fill="#1c1c1c"/>`);
 
   // neonová cedule nad dveřmi (styl cedule „Veselé Vánoce“ z hry)
-  s += broken ? `<g${css ? ' class="neonbad"' : ' opacity=".55"'}>` : '<g>';
+  s += broken ? `<g${css ? ' class="neonbad"' : ` opacity="${neonAt(t)}"`}>` : '<g>';
   s += `<rect x="318" y="316" width="364" height="70" rx="14" fill="url(#${P}glowP)" opacity=".8" transform="translate(-20 -18) scale(1.11 1.5)" transform-origin="500 351"/>`;
   s += `<rect x="330" y="314" width="340" height="72" rx="13" fill="#1c1c1c" stroke="#a239b7" stroke-width="3.5" filter="url(#${P}neon)"/>`;
   s += `<text x="500" y="347" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" letter-spacing="-.3">Are you <tspan fill="#c76fdc">BRAVE</tspan></text>`;
@@ -202,7 +215,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   else {
     // Santa naráží do stromu tam a zpět (jako v okně ve hře), hvězda spadlá do sněhu, dárky rozházené, 403
     s += `<g transform="translate(112 520) rotate(-30)"><polygon points="0,-12 5,0 18,0 8,8 12,21 0,13 -12,21 -8,8 -18,0 -5,0" fill="#8a7440"/></g>`;
-    s += `<g transform="translate(232 306) scale(-.78 .78)"><g${css ? ' class="santa"' : ''}>
+    s += `<g transform="translate(232 306) scale(-.78 .78)"><g${css ? ' class="santa"' : (() => { const [bx, by, br] = bumpAt((t * 2) % 1); return ` transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${br.toFixed(1)} 20 -10)"`; })()}>
 ${SLED}
     </g></g>`;
     for (const [x, y] of [[150, 318], [178, 282], [184, 300], [140, 290], [170, 326]]) s += `<circle cx="${x}" cy="${y}" r="${2.2}" fill="#eeecf6" opacity=".85"/>`;
