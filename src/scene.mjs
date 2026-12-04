@@ -7,7 +7,7 @@ const PC = ['#a239b7', '#5c6ee2', '#21c051', '#cba960', '#f97316'];
 // deterministický pseudonáhodný generátor
 function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
-function pine(x, base, h, dark, light, snow = '#eeecf6') {
+export function pine(x, base, h, dark, light, snow = '#eeecf6') {
   const w = h * 0.62, tiers = 3; let out = '';
   for (let i = 0; i < tiers; i++) {
     const top = base - h + i * h * 0.26, bot = top + h * 0.5, ww = w * (0.55 + i * 0.22);
