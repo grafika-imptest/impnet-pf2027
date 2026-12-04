@@ -152,7 +152,7 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
     s += pine(1080, 528, 130, '#1a6b3b', '#1f7a43') + pine(1330, 525, 175, '#1f7a43', '#22a45a') + pine(1420, 532, 110, '#1a6b3b', '#1f7a43') + pine(1600, 528, 140, '#1f7a43', '#22a45a');
   }
   s += `<path d="M444 504 h112 l8 12 h-128z" fill="#c9c5da"/>`;
-  s += `<rect x="462" y="507" width="76" height="9" rx="3" fill="#1c1c1c"/><text x="500" y="514.5" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace" font-size="7.5" font-weight="700" fill="#21c051">be.brave()</text>`;
+  s += `<rect x="462" y="507" width="76" height="9" rx="3" fill="#1c1c1c"/><text x="500" y="514.5" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="7.5" font-weight="700" fill="#21c051">be.brave()</text>`;
   // stopy ve sněhu
   for (let i = 0; i < 7; i++) {
     const y = 590 - i * 11, x = 500 + Math.sin(i * 0.9) * 10 + (i % 2 ? 7 : -7);

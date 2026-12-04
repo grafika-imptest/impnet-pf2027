@@ -86,6 +86,12 @@ for (const [a, b] of rep) {
   if (n !== 1) throw new Error(`${n}× ${String(a).slice(0, 80)}`);
   s = s.replace(a, typeof a === 'string' ? () => b : b); // u regexu funguje $1
 }
+// písmo: všude Space Grotesk (místo JetBrains Mono a systémových písem)
+s = s.replace(/&family=JetBrains\+Mono:wght@[\d;]+/g, '')
+     .replace(/'JetBrains Mono',[^;}"]*/g, "'Space Grotesk',system-ui,sans-serif")
+     .replace(/ui-monospace,SFMono-Regular,[^;}]*monospace/g, "'Space Grotesk',system-ui,sans-serif")
+     .replace(/font-family:ui-sans-serif,system-ui,/g, "font-family:'Space Grotesk',ui-sans-serif,system-ui,");
+{ const m = s.match(/.{60}(JetBrains|monospace).{30}/); if (m) throw new Error('zbylo jiné písmo: ' + m[0]); }
 // šipky na tlačítkách: šikmá tenká šipka ↗ jako na bravesystem.cz
 {
   const re = /stroke-width="[\d.]+" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"\/>/g;

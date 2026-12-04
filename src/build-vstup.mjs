@@ -26,7 +26,7 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="${PAGE}">
 <meta name="theme-color" content="#0f0c1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#141414; --card:#1c1c1c; --line:#3f3e3e; --muted:#bebebf; --purple:#a239b7; --purpleL:#c76fdc; --dev:#21c051; --red:#ff4d6d; }
   * { box-sizing: border-box; }
@@ -53,14 +53,14 @@ const html = `<!DOCTYPE html>
   header { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px clamp(14px,3vw,28px); pointer-events:none; }
   header a { pointer-events:auto; }
   .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; }
-  .status { font:500 12px/1 'JetBrains Mono',Consolas,monospace; color:var(--muted); white-space:nowrap; letter-spacing:.02em; }
+  .status { font:500 12px/1 'Space Grotesk',Arial,sans-serif; color:var(--muted); white-space:nowrap; letter-spacing:.02em; }
   .status b { font-weight:500; }
   .sl { color:var(--purple); font-weight:700; }
   #cta { position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:10px; transition:opacity .4s; }
   #enter { font:700 16px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:var(--purple); border:0; border-radius:999px; padding:16px 26px 16px 30px; display:flex; align-items:center; gap:22px; cursor:pointer; box-shadow:0 10px 30px rgba(162,57,183,.45); }
   #enter span { display:grid; place-items:center; width:18px; height:18px; color:#fff; transition:transform .25s; }
   #enter:hover span { transform:translate(2px,-2px); }
-  #cta small { font:500 12px/1.4 'JetBrains Mono',monospace; color:#5a5470; }
+  #cta small { font:500 12px/1.4 'Space Grotesk',sans-serif; color:#5a5470; }
   #cta small a { color:#5a5470; }
   .open #cta, .open header { opacity:0; pointer-events:none; }
   #flash { position:fixed; inset:0; z-index:8; pointer-events:none; opacity:0; background:radial-gradient(circle at 50% 55%, #ffd98a 0%, #f98a2e 35%, #141414 75%); transition:opacity .7s ease-in; }
