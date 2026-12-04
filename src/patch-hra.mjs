@@ -77,7 +77,7 @@ const rep = [
 {
   let w = fs.readFileSync(path.join(ROOT, 'img/be-brave-outline.svg'), 'utf8').trim();
   w = w.replace('<svg width="194" height="24"', '<svg class="mx-auto block" style="width:min(100%,900px);height:auto;opacity:.12" role="img" aria-label="BE BRAVE"')
-       .replace(/stroke="white"/g, 'stroke="white" vector-effect="non-scaling-stroke" stroke-width="1.5"');
+       .replace(/stroke="white"/g, 'fill="white"'); // BE plné, ne obrys
   rep.push(['<div class="wordmark text-[clamp(56px,17vw,220px)]" aria-hidden="true">BE BRAVE</div>', w]);
 }
 
