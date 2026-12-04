@@ -186,9 +186,9 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
   }
   if (!broken) s += `<polygon points="150,276 155,288 168,288 158,296 162,309 150,301 138,309 142,296 132,288 145,288" fill="#cba960"/>`;
   else {
-    // Santa nabouraný do stromu: saně zapíchnuté ve stromě, hvězda spadlá do sněhu, dárky rozházené, 403
+    // Santa naráží do stromu tam a zpět (jako v okně ve hře), hvězda spadlá do sněhu, dárky rozházené, 403
     s += `<g transform="translate(112 520) rotate(-30)"><polygon points="0,-12 5,0 18,0 8,8 12,21 0,13 -12,21 -8,8 -18,0 -5,0" fill="#8a7440"/></g>`;
-    s += `<g${css ? ' class="crash"' : ''}><g transform="translate(198 392) rotate(-32)">
+    s += `<g transform="translate(232 306) scale(-.78 .78)"><g${css ? ' class="santa"' : ''}>
       <path d="M-52 20 H34 q14 0 16 -14" stroke="#cba960" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-34 20 v-8 M14 20 v-8" stroke="#cba960" stroke-width="3"/>
       <path d="M-46 -12 H22 q16 0 16 16 v8 H-40 q-10 -10 -6 -24z" fill="#d8324a"/><rect x="-44" y="-2" width="80" height="4" fill="#cba960"/>
       <ellipse cx="-34" cy="-16" rx="12" ry="9" fill="#7a4a2a"/><rect x="-42" y="-30" width="10" height="10" fill="#5c6ee2"/><rect x="-32" y="-27" width="9" height="8" fill="#21c051"/>
@@ -196,12 +196,17 @@ export function svg({ t = 0, css = false, idPrefix = '', vb = [0, 0, W, H], wide
       <circle cx="-4" cy="-38" r="9" fill="#f2c9a8"/><path d="M-13 -36 q9 16 18 0 q-1 -4 -18 0z" fill="#f4f4f8"/><circle cx="-1" cy="-41" r="1.4" fill="#1c1c1c"/><path d="M-6 -44 l4 2 M1 -44 l4 2" stroke="#1c1c1c" stroke-width="1.2"/>
       <path d="M-14 -44 q6 -18 22 -8 q4 6 0 8z" fill="#e23b4e"/><rect x="-15" y="-46" width="24" height="5" rx="2.5" fill="#f4f4f8"/><circle cx="12" cy="-46" r="4" fill="#f4f4f8"/>
       <path d="M8 -22 q14 -6 20 -18" stroke="#e23b4e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="29" cy="-41" r="4" fill="#f4f4f8"/>
+      <path d="M36 2 L50 -4" stroke="#cba960" stroke-width="2"/>
+      <path d="M52 0 l-3 14 M58 1 l1 14 M66 1 l-2 14 M72 -1 l3 14" stroke="#6b4428" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="62" cy="-5" rx="15" ry="8" fill="#8a5a3a"/><path d="M72 -9 l6 -9" stroke="#8a5a3a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="80" cy="-20" r="6" fill="#8a5a3a"/><circle cx="86" cy="-18" r="2.6" fill="#ff4d6d"/><circle cx="80" cy="-22" r="1.2" fill="#1c1c1c"/>
+      <path d="M77 -25 l-3 -9 l-4 2 M74 -34 l3 -3 M81 -25 l2 -10 l4 1 M83 -35 l-3 -3" stroke="#cba960" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     </g></g>`;
-    for (const [x, y] of [[150, 360], [176, 352], [228, 384], [236, 402], [128, 372]]) s += `<circle cx="${x}" cy="${y}" r="${2.2}" fill="#eeecf6" opacity=".85"/>`;
+    for (const [x, y] of [[150, 318], [178, 282], [184, 300], [140, 290], [170, 326]]) s += `<circle cx="${x}" cy="${y}" r="${2.2}" fill="#eeecf6" opacity=".85"/>`;
     s += `<g transform="translate(232 504) rotate(-12)"><rect x="-12" y="-11" width="22" height="18" fill="#a239b7"/><rect x="-3" y="-11" width="5" height="18" fill="#cba960"/></g>`;
     s += `<g transform="translate(262 512) rotate(18)"><rect x="-9" y="-8" width="17" height="13" fill="#f97316"/><rect x="-2" y="-8" width="4" height="13" fill="#cba960"/></g>`;
     s += `<g transform="translate(84 512) rotate(-8)"><rect x="-9" y="-9" width="17" height="14" fill="#5c6ee2"/><rect x="-2" y="-9" width="4" height="14" fill="#cba960"/></g>`;
-    s += `<g${css ? ' class="err"' : ''}><rect x="212" y="318" width="46" height="20" rx="10" fill="#ff4d6d"/><text x="235" y="332.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">403</text></g>`;
+    s += `<g${css ? ' class="err"' : ''}><rect x="96" y="236" width="46" height="20" rx="10" fill="#ff4d6d"/><text x="119" y="250.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">403</text></g>`;
   }
   s += pine(870, 525, 160, '#1f7a43', '#22a45a') + pine(945, 530, 110, '#1a6b3b', '#1f7a43');
 

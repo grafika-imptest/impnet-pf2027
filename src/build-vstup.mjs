@@ -52,8 +52,9 @@ const html = `<!DOCTYPE html>
   @keyframes flick { 0%,100% { opacity:0; } 8% { opacity:1; } 10% { opacity:0; } 14% { opacity:.8; } 16%,60% { opacity:0; } 62% { opacity:.6; } 64% { opacity:0; } }
   .neonbad { animation: neonbad 4.5s steps(1) infinite; }
   @keyframes neonbad { 0%,100% { opacity:.45; } 6% { opacity:.9; } 8% { opacity:.3; } 11% { opacity:.85; } 13%,70% { opacity:.4; } 72% { opacity:.8; } 74% { opacity:.35; } }
-  .crash { transform-box: view-box; transform-origin: 200px 400px; animation: crash 5s ease-in-out infinite; }
-  @keyframes crash { 0%,82%,100% { transform: rotate(0); } 86% { transform: rotate(2deg); } 90% { transform: rotate(-1.5deg); } 94% { transform: rotate(1deg); } }
+  /* Santa letí do stromu, odrazí se a zkouší to znovu (jako v okně ve hře) */
+  .santa { transform-box: fill-box; transform-origin: 70% 50%; animation: santa 1.9s ease-in infinite; }
+  @keyframes santa { 0% { transform: translate(-60px,0); } 58% { transform: translate(0,0); } 62% { transform: translate(-9px,-4px) rotate(-9deg); } 80% { transform: translate(-38px,1px) rotate(0); } 100% { transform: translate(-60px,0); } }
   .err { animation: blink 1.2s ease-in-out infinite; }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   #xdoor { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .9s cubic-bezier(.6,0,.3,1), filter .3s; cursor:pointer; }
@@ -77,7 +78,7 @@ const html = `<!DOCTYPE html>
   #game { position:fixed; inset:0; z-index:9; width:100%; height:100%; border:0; background:#141414; opacity:0; visibility:hidden; transition:opacity .9s ease-out; }
   .inside #game { opacity:1; visibility:visible; }
   .inside #stage, .inside header, .inside #cta { display:none; }
-  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .crash, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flake, .bulb, .flick, .neonbad, .santa, .err { animation:none; } .puff { animation:none; opacity:.1; } #cam { transition:none !important; } }
 </style>
 </head>
 <body>
