@@ -54,7 +54,6 @@ const html = `<!DOCTYPE html>
   .status { font:500 12px/1 'JetBrains Mono',Consolas,monospace; color:var(--muted); white-space:nowrap; letter-spacing:.02em; }
   .status b { font-weight:500; }
   .sl { color:var(--purple); font-weight:700; }
-  .status .sl:first-child { color:var(--red); }
   #cta { position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:10px; transition:opacity .4s; }
   #enter { font:700 16px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:var(--purple); border:0; border-radius:999px; padding:15px 18px 15px 26px; display:flex; align-items:center; gap:14px; cursor:pointer; box-shadow:0 10px 30px rgba(162,57,183,.45); }
   #enter span { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--purple); transition:transform .25s; }
@@ -74,7 +73,7 @@ const html = `<!DOCTYPE html>
   <a class="brand" href="https://www.impnet.cz" target="_blank" rel="noopener" aria-label="IMPnet – web">
     <img src="${LOGO}" width="226" height="40" alt="IMPnet / BRAVE">
   </a>
-  <span class="status"><span class="sl">/</span> <b>vanoce v2026.12 <span class="sl">/</span> </b>5 chyb</span>
+  <span class="status"><b>vanoce v2026.12 <span class="sl">/</span> </b>5 chyb</span>
 </header>
 
 <div id="stage"><div id="cam">${scene}</div></div>

@@ -19,15 +19,14 @@ const rep = [
   // stavový řádek: bez pilulky a tečky
   [/<div class="mono pill hidden items-center gap-2 border border-\[#3f3e3e\] bg-\[#1c1c1c\] px-3 py-1\.5 text-\[11px\] text-\[#bebebf\] md:flex">\s*<span id="statusDot" class="statusDot h-2 w-2 rounded-full bg-\[#ff4d6d\]"><\/span>\s*<span id="statusTxt">vanoce v2026\.12 · 5 chyb<\/span>\s*<\/div>/,
    `<div class="mono hidden items-center gap-2 text-[12px] text-[#bebebf] md:flex">
-        <span id="statusDot" class="statusDot font-bold text-[#ff4d6d]" aria-hidden="true">/</span>
+        <span id="statusDot" class="hidden" aria-hidden="true"></span>
         <span id="statusTxt">vanoce v2026.12 / 5 chyb</span>
       </div>`],
-  // štítek nad nadpisem
-  [/<span id="badge" class="mono pill[^"]*">\s*<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span><span id="badgeTxt">Kritická aktualizace k dispozici<\/span>\s*<\/span>/,
-   label('text-[#ff8fa3]', `${SL}<span id="badgeTxt">Kritická aktualizace k dispozici</span>`, 'badge')],
-  // štítek ve výsledné kartě
-  [/<span class="mono pill inline-flex[^"]*"><span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>Deploy successful · PF 2027<\/span>/,
-   label('text-[#6fe08f]', `${SL}Deploy successful ${SL} PF 2027`)],
+  // štítek nad nadpisem: zaoblený štítek, bez tečky a bez lomítka
+  [/(<span id="badge" class="mono pill[^"]*">)\s*<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>/, '$1'],
+  // štítek ve výsledné kartě: zaoblený štítek, bez tečky
+  [/(<span class="mono pill inline-flex[^"]*">)<span class="h-1\.5 w-1\.5 rounded-full bg-current"><\/span>Deploy successful · PF 2027<\/span>/,
+   '$1Deploy successful</span>'],
   // stav v JS
   ["'vanoce v2026.12 · ' + bugs", "'vanoce v2026.12 / ' + bugs"],
   ["'vanoce v2027.0 · 0 chyb ✓'", "'vanoce v2027.0 / 0 chyb ✓'"],
@@ -42,10 +41,49 @@ const rep = [
   ['<title>Vánoce potřebují update! · PF 2027 · IMPnet</title>', '<title>Vánoce potřebují update! / PF 2027 / IMPnet</title>'],
   ['content="Vánoce potřebují update! · Be Brave"', 'content="Vánoce potřebují update! / Be Brave"'],
 ];
+// ---- obraz na stěně: rám s paspartou, logo IMPnet nad BRAVE (z originálního loga, bez lomítka) ----
+{
+  const src = fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg'), 'utf8');
+  const paths = [...src.matchAll(/<path d="M([\d.]+)[^"]*"[^>]*\/>/g)].map(m => ({ x: +m[1], el: m[0] }))
+    .filter(p => !p.el.includes('#1D1D1B'));
+  const ids = { paint0_linear_2718_608: 'pfl0', paint1_linear_2718_608: 'pfl1', paint2_linear_2718_608: 'pfl2', paint3_linear_2718_608: 'pfl3' };
+  let defs = src.match(/<defs>([\s\S]*)<\/defs>/)[1];
+  const ren = t => Object.entries(ids).reduce((a, [k, v]) => a.split(k).join(v), t);
+  const imp = ren(paths.filter(p => p.x < 115).map(p => p.el).join(''));   // ikona + IMPnet
+  const brave = paths.filter(p => p.x > 150).map(p => p.el).join('');      // BRAVE™
+  defs = ren(defs);
+  // IMPnet: x 0–110, y 9–39 → šířka 66; BRAVE: x 155–271, y 16–34 → šířka 58
+  const sI = 66 / 110, sB = 58 / 116;
+  const frameNew = `<g id="frameIn">
+            <defs>${defs}<linearGradient id="pfWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b54bcb"/><stop offset="1" stop-color="#7e2a90"/></linearGradient>
+              <radialGradient id="pfLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+            <path d="M14 4 L52 -16 L90 4" fill="none" stroke="#8f8e93" stroke-width="1.2"/><circle cx="52" cy="-16" r="2.2" fill="#bebebf"/>
+            <ellipse cx="52" cy="26" rx="78" ry="60" fill="url(#pfLamp)"/>
+            <rect x="0" y="2" width="104" height="84" rx="3" fill="#000" opacity=".35" transform="translate(3 4)"/>
+            <rect x="0" y="2" width="104" height="84" rx="3" fill="url(#pfWood)"/>
+            <rect x="2" y="4" width="100" height="80" rx="2" fill="none" stroke="#d58ee6" stroke-opacity=".45" stroke-width="1"/>
+            <rect x="7" y="9" width="90" height="70" fill="#141414"/>
+            <rect x="12" y="14" width="80" height="60" fill="#1c1c1c" stroke="#2f2f2f" stroke-width="1"/>
+            <g transform="translate(${(52 - 55 * sI).toFixed(2)} ${(39 - 9 * sI - 18).toFixed(2)}) scale(${sI.toFixed(4)})">${imp}</g>
+            <rect x="30" y="47.5" width="44" height=".8" fill="#3f3e3e"/>
+            <g transform="translate(${(52 - 213 * sB).toFixed(2)} ${(54 - 16 * sB).toFixed(2)}) scale(${sB.toFixed(4)})">${brave}</g>
+            <rect x="40" y="-6" width="24" height="4" rx="2" fill="#cba960"/><rect x="50" y="-10" width="4" height="5" fill="#8f8e93"/>
+          </g>`;
+  rep.push([/<g id="frameIn">\s*<rect width="90" height="70" rx="6" fill="#1c1c1c" stroke="#a239b7" stroke-width="3"\/>\s*<text[^<]*>IMPnet<\/text>\s*<text[^<]*>be\.brave\(\)<\/text>\s*<\/g>/, frameNew]);
+}
+
+// ---- patička: obrysový nápis BE BRAVE (img/be-brave-outline.svg) místo plného textu ----
+{
+  let w = fs.readFileSync(path.join(ROOT, 'img/be-brave-outline.svg'), 'utf8').trim();
+  w = w.replace('<svg width="194" height="24"', '<svg class="mx-auto block" style="width:min(100%,900px);height:auto" role="img" aria-label="BE BRAVE"')
+       .replace(/stroke="white"/g, 'stroke="white" vector-effect="non-scaling-stroke" stroke-width="1.5"');
+  rep.push(['<div class="wordmark text-[clamp(56px,17vw,220px)]" aria-hidden="true">BE BRAVE</div>', w]);
+}
+
 for (const [a, b] of rep) {
   const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(new RegExp(a.source, 'g')) || []).length;
   if (n !== 1) throw new Error(`${n}× ${String(a).slice(0, 80)}`);
-  s = s.replace(a, () => b);
+  s = s.replace(a, typeof a === 'string' ? () => b : b); // u regexu funguje $1
 }
 fs.writeFileSync(P, s);
 console.log('hra ok');
