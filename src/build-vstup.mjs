@@ -1,4 +1,4 @@
-// Sestaví vstup/index.html – zasněžený domek, klik na dveře = vstup do hry.
+﻿// Sestaví vstup/index.html – zasněžený domek, klik na dveře = vstup do hry.
 // Spuštění: node src/build-vstup.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,19 +6,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { svg } = await import(pathToFileURL(path.join(ROOT, 'src/scene.mjs')).href);
 
-const GAME = 'https://www.impnet.cz/www/pf2027/index.html?v=5';
+// Na impnet.cz se načte nasazená hra, jinde (GitHub Pages náhled) upravená kopie ze složky hra/.
+const GAME_LIVE = '/www/pf2027/index.html?v=6';
+const GAME_PREVIEW = '../hra/index.html';
 const scene = svg({ css: true, idPrefix: 'x' });
 const PAGE = 'https://www.impnet.cz/vanocni-hra';
-const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'img/impnet-logo.png')).toString('base64');
+const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'img/imp-brave-logo.svg')).toString('base64');
 
 const html = `<!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Are you BRAVE enough to enter? · PF 2027 · IMPnet</title>
+<title>Are you BRAVE enough to enter? / PF 2027 / IMPnet</title>
 <meta name="description" content="Za dveřmi se rozbily Vánoce. Odvážíte se vstoupit a opravit je? PF 2027 od IMPnet.">
-<meta property="og:title" content="Are you BRAVE enough to enter? · PF 2027 · IMPnet">
+<meta property="og:title" content="Are you BRAVE enough to enter? / PF 2027 / IMPnet">
 <meta property="og:description" content="Za dveřmi se rozbily Vánoce. Odvážíte se vstoupit?">
 <meta property="og:url" content="${PAGE}">
 <link rel="canonical" href="${PAGE}">
@@ -34,7 +36,7 @@ const html = `<!DOCTYPE html>
   @media (max-aspect-ratio: 4/5) {
     #stage { padding-bottom:128px; background: linear-gradient(#0f0c1a, #0f0c1a) top / 100% calc(100% - 140px) no-repeat, #dcd9e8; }
   }
-  @media (max-width: 560px) { .tag, .chip b { display:none; } .brand img { width:110px; height:auto; } }
+  @media (max-width: 560px) { .status b { display:none; } .brand img { width:170px; height:auto; } }
   #cam { width:100%; height:100%; transform-origin:50% 70%; will-change:transform; }
   #cam svg { width:100%; height:100%; display:block; }
   /* animace scény */
@@ -47,11 +49,12 @@ const html = `<!DOCTYPE html>
   .open #xdoor { transform: scaleX(.06) skewY(-6deg); }
   /* UI */
   header { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px clamp(14px,3vw,28px); pointer-events:none; }
-  header a, header .chip { pointer-events:auto; }
+  header a { pointer-events:auto; }
   .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; }
-  .chip { font:500 12px/1 'JetBrains Mono',Consolas,monospace; border:1px solid var(--line); background:rgba(28,28,28,.85); border-radius:999px; padding:8px 13px; color:var(--muted); white-space:nowrap; }
-  .chip i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--red); margin-right:8px; box-shadow:0 0 8px var(--red); vertical-align:1px; }
-  .tag { font:700 11px/1 'JetBrains Mono',monospace; color:var(--purpleL); border:1px solid rgba(162,57,183,.6); background:rgba(162,57,183,.12); padding:6px 9px; border-radius:8px; letter-spacing:.04em; }
+  .status { font:500 12px/1 'JetBrains Mono',Consolas,monospace; color:var(--muted); white-space:nowrap; letter-spacing:.02em; }
+  .status b { font-weight:500; }
+  .sl { color:var(--purple); font-weight:700; }
+  .status .sl:first-child { color:var(--red); }
   #cta { position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:10px; transition:opacity .4s; }
   #enter { font:700 16px/1 'Space Grotesk',Arial,sans-serif; color:#fff; background:var(--purple); border:0; border-radius:999px; padding:15px 18px 15px 26px; display:flex; align-items:center; gap:14px; cursor:pointer; box-shadow:0 10px 30px rgba(162,57,183,.45); }
   #enter span { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--purple); transition:transform .25s; }
@@ -69,17 +72,16 @@ const html = `<!DOCTYPE html>
 <body>
 <header>
   <a class="brand" href="https://www.impnet.cz" target="_blank" rel="noopener" aria-label="IMPnet – web">
-    <img src="${LOGO}" width="131" height="36" alt="IMPnet">
-    <span class="tag">BE BRAVE · PF 2027</span>
+    <img src="${LOGO}" width="226" height="40" alt="IMPnet / BRAVE">
   </a>
-  <span class="chip"><i></i><b style="font-weight:500">vanoce v2026.12 · </b>5 chyb</span>
+  <span class="status"><span class="sl">/</span> <b>vanoce v2026.12 <span class="sl">/</span> </b>5 chyb</span>
 </header>
 
 <div id="stage"><div id="cam">${scene}</div></div>
 
 <div id="cta">
   <button id="enter" type="button">Otevřít dveře <span aria-hidden="true">&rarr;</span></button>
-  <small>nebo klepněte přímo na dveře · <a href="${GAME}">rovnou do hry</a></small>
+  <small>nebo klepněte přímo na dveře <span class="sl">/</span> <a id="direct" href="${GAME_PREVIEW}">rovnou do hry</a></small>
 </div>
 <div id="flash"></div>
 <iframe id="game" title="Vánoční hra PF 2027" allow="autoplay; fullscreen; clipboard-write; web-share" loading="lazy"></iframe>
@@ -105,7 +107,9 @@ const html = `<!DOCTYPE html>
   frame(); addEventListener('resize', frame);
 
   // hru načíst dopředu, ať je po vstupu hned připravená
-  const preload = () => { if (!game.src) game.src = ${JSON.stringify(GAME)}; };
+  const GAME = /(^|.)impnet.cz$/.test(location.hostname) ? ${JSON.stringify(GAME_LIVE)} : ${JSON.stringify(GAME_PREVIEW)};
+  document.getElementById('direct').href = GAME;
+  const preload = () => { if (!game.src) game.src = GAME; };
   setTimeout(preload, 1200);
 
   let busy = false;

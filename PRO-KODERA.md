@@ -5,12 +5,18 @@ Adresa **https://www.impnet.cz/vanocni-hra** přestane hru zobrazovat rovnou. No
 **vstupní stránka se zasněženým domkem**. Po kliknutí na dveře (nebo na tlačítko „Otevřít dveře“)
 se dveře otevřou, kamera vjede dovnitř a načte se hra.
 
-- Samotná hra se **nemění** a zůstává na `/www/pf2027/index.html`. Vstupní stránka ji načítá v iframe na celou obrazovku.
+- Hra zůstává na `/www/pf2027/index.html`. Vstupní stránka ji načítá v iframe na celou obrazovku.
+- **Hra má upravený vzhled:** v hlavičce je logo IMPnet / BRAVE a místo teček a pilulek používá lomítka „/“
+  (stavový řádek, štítek nad nadpisem, štítek ve výsledné kartě, texty). Nový soubor je `hra/index.html`.
+  Ten **nahradí** `/www/pf2027/index.html`. Vstupní stránka na impnet.cz volá `?v=6`, takže se obejde cache.
+  Úpravy jsou zapsané ve skriptu `src/patch-hra.mjs` (aplikuje se na původní soubor z webu).
 - PF e-mail odkazuje na `/vanocni-hra`, takže v e-mailu se nic měnit nemusí.
 - Tlačítko „Pošli hru dál“ ve hře sdílí `/vanocni-hra`. Kdo dostane odkaz, přijde nově přes dveře, což je záměr.
 
 ## Soubor k nasazení
-`vstup/index.html` je jediný soubor a je soběstačný. Ilustrace je v něm jako inline SVG, logo jako data URI
+Dva soubory: `vstup/index.html` → obsah `/vanocni-hra` a `hra/index.html` → `/www/pf2027/index.html`.
+
+`vstup/index.html` je soběstačný. Ilustrace je v něm jako inline SVG, logo jako data URI
 a skripty i styly jsou inline. Externě se načítají jen Google Fonts (Space Grotesk, JetBrains Mono, stejně jako hra)
 a samotná hra z `https://www.impnet.cz/www/pf2027/index.html?v=5`.
 
